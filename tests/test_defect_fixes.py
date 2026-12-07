@@ -163,6 +163,18 @@ def test_inversion_quantifier_export_survives_submodule_import():
     assert proc.returncode == 0, proc.stderr
 
 
+# --- too few depth nodes is a configuration error --------------------------
+
+@pytest.mark.parametrize("solver", ["single_pulse_visualizer",
+                                    "depth_profile_solver"])
+def test_too_few_depth_nodes_raise_value_error(tmp_path, solver):
+    import laserttm
+
+    with pytest.raises(ValueError, match="Nz"):
+        getattr(laserttm, solver)(
+            {**TINY, "Nz": 2, "outputDir": str(tmp_path)})
+
+
 # --- MCP runs survive a server restart -------------------------------------
 
 def test_mcp_run_is_reachable_after_restart(tmp_path, monkeypatch):

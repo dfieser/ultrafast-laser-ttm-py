@@ -100,7 +100,8 @@ def _single_pulse(cfg: dict) -> dict:
     tau_eph = dl.tau_eph
     delta_opt = 1.0 / alpha_opt
 
-    assert nz >= 3, "Need at least 3 spatial nodes."
+    if nz < 3:
+        raise ValueError(f"Nz must be at least 3 spatial nodes, got {nz}.")
     dz = lz / (nz - 1)
     z_grid = np.arange(nz) * dz
     depth_abs_profile = alpha_opt * np.exp(-alpha_opt * z_grid)

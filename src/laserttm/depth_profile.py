@@ -225,7 +225,8 @@ def _depth_profile(cfg: dict) -> dict:
     n_diff = coast_substeps(n_diff, alpha_diff, trep, dz_diff)
 
     # Fine spatial grid
-    assert nz >= 3, "Need at least 3 spatial nodes."
+    if nz < 3:
+        raise ValueError(f"Nz must be at least 3 spatial nodes, got {nz}.")
     dz = lz / (nz - 1)
     z_grid = np.arange(nz) * dz
     depth_abs_profile = alpha_opt * np.exp(-alpha_opt * z_grid)
