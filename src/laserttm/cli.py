@@ -34,10 +34,10 @@ import argparse
 import json
 import sys
 
+from . import schema
+
 
 def _cmd_list(args: argparse.Namespace) -> int:
-    from . import schema
-
     if getattr(args, "json", False):
         print(json.dumps(schema.list_solvers(), indent=2))
         return 0
@@ -51,8 +51,6 @@ def _cmd_list(args: argparse.Namespace) -> int:
 
 
 def _cmd_describe(args: argparse.Namespace) -> int:
-    from . import schema
-
     try:
         described = schema.describe_solver(args.solver, args.section)
     except KeyError as exc:
@@ -107,8 +105,6 @@ def _cmd_describe(args: argparse.Namespace) -> int:
 
 
 def _cmd_schema(args: argparse.Namespace) -> int:
-    from . import schema
-
     try:
         print(json.dumps(schema.json_schema(args.solver), indent=2))
     except KeyError as exc:
@@ -118,8 +114,6 @@ def _cmd_schema(args: argparse.Namespace) -> int:
 
 
 def _cmd_materials(args: argparse.Namespace) -> int:
-    from . import schema
-
     rows = schema.materials_table()
     if args.json:
         print(json.dumps(rows, indent=2))
@@ -162,8 +156,6 @@ def _print_derived(report: dict) -> None:
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
-    from . import schema
-
     # utf-8-sig transparently strips a byte-order mark, which PowerShell
     # writes by default when a config is redirected to a file.
     with open(args.config, encoding="utf-8-sig") as f:
@@ -199,7 +191,6 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 
 def _cmd_run(args: argparse.Namespace) -> int:
-    from . import schema
     from .runtools import get_solver, save_results_npz, summarize_results
 
     # utf-8-sig transparently strips a byte-order mark, which PowerShell

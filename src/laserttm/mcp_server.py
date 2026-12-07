@@ -30,6 +30,8 @@ import uuid
 from collections import deque
 from typing import Any
 
+from . import schema
+
 # Files each run directory holds, shared by the worker and the tools.
 _LOG_NAME = "log.txt"
 _SUMMARY_NAME = "summary.json"
@@ -199,7 +201,6 @@ def list_solvers() -> dict[str, dict[str, Any]]:
     working config. Call describe_solver for the full key list with units,
     defaults and valid ranges.
     """
-    from . import schema
 
     return {row["id"]: {k: v for k, v in row.items() if k != "id"}
             for row in schema.list_solvers()}
@@ -218,7 +219,6 @@ def describe_solver(solver: str, section: str = "all") -> dict[str, Any]:
     section limits the reply to 'inputs', 'results', 'files' or
     'examples'.
     """
-    from . import schema
 
     return schema.describe_solver(solver, section)
 
@@ -242,7 +242,6 @@ def validate_config(solver: str,
     than intended. Always call this before start_run when composing a config
     by hand.
     """
-    from . import schema
 
     return schema.validate_config(solver, config)
 
@@ -255,7 +254,6 @@ def list_materials() -> list[dict[str, Any]]:
     solvers reject it. Any single property can be overridden per run without
     switching to material='custom'.
     """
-    from . import schema
 
     return schema.materials_table()
 
@@ -274,7 +272,6 @@ def start_run(solver: str, config: dict[str, Any] | None = None,
     count and runtime estimate alongside the run id. Poll with check_run and
     fetch the outcome with get_results.
     """
-    from . import schema
     from .runtools import get_solver
 
     get_solver(solver)  # validate the id before spawning
@@ -366,7 +363,6 @@ def run_quick(solver: str, config: dict[str, Any] | None = None,
     timeout anyway it keeps going in the background and this returns its run
     id for check_run and get_results.
     """
-    from . import schema
 
     estimate = schema.estimate_run(solver, config)
     if estimate["estRuntime_s"] > timeout_s:
