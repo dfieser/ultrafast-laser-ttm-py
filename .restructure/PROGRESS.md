@@ -54,7 +54,7 @@ No dead code was proven unused, and no import path moves, so there are no re-exp
 
 ## Phase 5: lock it in
 
-- [ ] 12. `tests/test_architecture.py` also bans what was removed: a `trapezoid` shim outside `physics`,
+- [x] 12. `tests/test_architecture.py` also bans what was removed (plus the storeHistory figure notice outside `reporting`): a `trapezoid` shim outside `physics`,
       a `"contractVersion"` literal outside `reporting` and `inversion_quantifier`, a
       `"coast_steps_raised"` literal outside `physics`.
 - [ ] 13. Point `AGENTS.md` at `ARCHITECTURE.md` ("Read ARCHITECTURE.md before adding code").

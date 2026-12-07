@@ -2,13 +2,16 @@
 
 A wrong-way import fails here instead of in review. A new module must be
 given a layer below before this passes, which is the moment to read
-ARCHITECTURE.md.
+ARCHITECTURE.md. Code that was consolidated into one home is held there.
 """
 
 from __future__ import annotations
 
 import ast
+from functools import cache
 from pathlib import Path
+
+import pytest
 
 import laserttm
 from laserttm import runtools
@@ -28,13 +31,18 @@ SOLVERS = {m for m, layer in LAYERS.items() if layer == 4}
 HEAVY = {"numpy", "scipy", "numba", "matplotlib"}
 
 
+@cache
+def _tree(module: str) -> ast.Module:
+    return ast.parse((PKG / f"{module}.py").read_text(encoding="utf-8"))
+
+
 def _imports(module: str) -> list[tuple[str, bool]]:
     """(imported name, at import time) for each import in a module.
 
     Package modules come back bare ("physics"); third-party ones by their
     top-level package ("numpy"). Imports inside a function are deferred.
     """
-    tree = ast.parse((PKG / f"{module}.py").read_text(encoding="utf-8"))
+    tree = _tree(module)
     found: list[tuple[str, bool]] = []
 
     def visit(node: ast.AST, deferred: bool) -> None:
@@ -110,3 +118,31 @@ def test_solver_tables_agree():
     assert laserttm._SOLVER_EXPORTS == registry
     assert set(registry) <= set(laserttm.__all__)
     assert set(registry.values()) == SOLVERS
+
+
+def _numpy_trapezoid(node: ast.AST) -> bool:
+    return (isinstance(node, ast.Attribute) and node.attr in ("trapz", "trapezoid")
+            and isinstance(node.value, ast.Name) and node.value.id == "np")
+
+
+def _literal(text: str):
+    return lambda node: isinstance(node, ast.Constant) and node.value == text
+
+
+# What was consolidated into one home, and that home. A second copy fails.
+ONE_HOME = {
+    "the trapezoid shim (use physics.trapezoid)": ({"physics"}, _numpy_trapezoid),
+    "the results envelope (use reporting.results_envelope)": (
+        {"reporting", "inversion_quantifier", "schema"}, _literal("contractVersion")),
+    "the Ndiff notice (use physics.coast_steps_diagnostics)": (
+        {"physics"}, _literal("coast_steps_raised")),
+    "the storeHistory figure notice (use reporting.plot_switches)": (
+        {"reporting"}, _literal("  storeHistory=False: time-history figures disabled.")),
+}
+
+
+@pytest.mark.parametrize("what", ONE_HOME)
+def test_consolidated_code_keeps_one_home(what):
+    homes, matches = ONE_HOME[what]
+    found = {m for m in LAYERS if any(matches(n) for n in ast.walk(_tree(m)))}
+    assert found <= homes, f"{what}: also found in {sorted(found - homes)}"
