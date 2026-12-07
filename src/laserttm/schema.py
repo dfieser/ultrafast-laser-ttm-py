@@ -1257,15 +1257,11 @@ def _effective(sch: SolverSchema, cfg: dict | None) -> dict[str, Any]:
     A key set to None or an empty string/collection means "use the default",
     exactly as config.get_cfg_field treats it at the solver's own read sites.
     """
+    cfg = cfg or {}
     merged = sch.defaults()
-    given: set[str] = set()
-    for key, value in (cfg or {}).items():
-        if is_empty(value):
-            continue
-        merged[key] = value
-        given.add(key)
-    if ("nPulses" in merged and not is_empty(merged.get("nPulses"))
-            and "simDuration" in merged and "simDuration" not in given):
+    merged.update((k, v) for k, v in cfg.items() if not is_empty(v))
+    if (not is_empty(merged.get("nPulses")) and "simDuration" in merged
+            and is_empty(cfg.get("simDuration"))):
         try:
             merged["simDuration"] = (float(merged["nPulses"])
                                      / float(merged["f_rep"]))
