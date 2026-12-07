@@ -26,7 +26,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       Transformation: Remove Dead Suppression.
 - [x] 4. **One `trapezoid` shim.** `surface_point.py`, `depth_profile.py`, `single_pulse.py` import
       `physics.trapezoid` and drop their copies. Transformation: Consolidate Duplicate.
-- [ ] 5. **Inline the `_INV_THRESHOLD_K` aliases** in `depth_profile.py` and `inversion_quantifier.py`;
+- [x] 5. **Inline the `_INV_THRESHOLD_K` aliases** in `depth_profile.py` and `inversion_quantifier.py`;
       use `physics.INV_THRESHOLD_K`. Transformation: Inline Alias.
 - [ ] 6. **`config.is_empty`.** Extract the empty test from `get_cfg_field`; `schema.py` uses it and drops
       `_is_empty`. Transformation: Extract Function, Consolidate Duplicate.

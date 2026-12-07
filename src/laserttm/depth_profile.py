@@ -65,10 +65,6 @@ from .units import smart_energy, smart_freq, smart_length, smart_time
 
 _DEFAULT_SNAPSHOT_DELAYS = (0.0, 0.5e-12, 1e-12, 2e-12, 5e-12, 10e-12, 50e-12, 200e-12)
 
-# The shared threshold under its historical local name; every use site
-# reads this alias.
-_INV_THRESHOLD_K = INV_THRESHOLD_K
-
 
 def _derive_radial_view(profile_snaps_tz, t0, spot_radius, nr_radial,
                         r_max_factor, alpha_diff, sim_duration,
@@ -286,7 +282,7 @@ def _depth_profile(cfg: dict) -> dict:
     te_peak_per_pulse = np.zeros(n_pulses)
     tl_peak_per_pulse = np.zeros(n_pulses)
 
-    inv_threshold_pp = _INV_THRESHOLD_K
+    inv_threshold_pp = INV_THRESHOLD_K
     inv_max_per_pulse = np.zeros(n_pulses)
     t_max_inv_per_pulse = np.full(n_pulses, np.nan)
     t_inv_onset_per_pulse = np.full(n_pulses, np.nan)
@@ -552,7 +548,7 @@ def _depth_profile(cfg: dict) -> dict:
 
         # ==================  Post-processing  ===============================
         d_t_surf = all_tl_surf - all_te_surf
-        inversion_mask = d_t_surf > _INV_THRESHOLD_K
+        inversion_mask = d_t_surf > INV_THRESHOLD_K
 
         if inversion_mask.any():
             inv_idx = np.flatnonzero(inversion_mask)
@@ -589,7 +585,7 @@ def _depth_profile(cfg: dict) -> dict:
         all_tl_surf = np.empty(0)
 
         max_inv_all = float(np.max(inv_max_per_pulse)) if n_pulses else 0.0
-        inv_detected = bool(max_inv_all > _INV_THRESHOLD_K)
+        inv_detected = bool(max_inv_all > INV_THRESHOLD_K)
         if inv_detected:
             p_max = int(np.argmax(inv_max_per_pulse))
             t_inv_max = p_max * trep + float(t_max_inv_per_pulse[p_max])
@@ -825,7 +821,7 @@ def _depth_profile(cfg: dict) -> dict:
         "finalResid_C": tresid_vals[-1] - 273.15,
         "invDetected": inv_detected,
         "maxInv_K": float(max_inv_all) if inv_detected else 0.0,
-        "invThreshold_K": _INV_THRESHOLD_K,
+        "invThreshold_K": INV_THRESHOLD_K,
         "absorbedAreal_J_m2": e_input,
         "depthEnergy_J_m2": du_depth,
         "energyMismatch_pct": energy_mismatch_pct(e_input, du_depth),

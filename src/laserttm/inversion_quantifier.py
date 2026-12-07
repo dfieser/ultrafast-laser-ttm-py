@@ -30,9 +30,6 @@ from .schema import defaults as schema_defaults
 from .schema import effective_config
 from .units import smart_energy, smart_freq, smart_length, smart_time
 
-# The shared threshold under its historical local name.
-_INV_THRESHOLD_K = INV_THRESHOLD_K
-
 
 def _resolve_out_path(cfg, f_rep, tau_fwhm, pavg, spot_radius, n_pulses):
     """Output directory and report path, shared by both result branches."""
@@ -101,7 +98,7 @@ def _inversion_quantifier(cfg: dict) -> dict:
     # ==================  Inversion analysis  ================================
     print("\n--- Inversion Analysis ---")
 
-    inv_threshold = _INV_THRESHOLD_K
+    inv_threshold = INV_THRESHOLD_K
     has_inversion = inv_max > inv_threshold
     n_inv_pulses = int(np.sum(has_inversion))
     inv_pulse_idx = np.flatnonzero(has_inversion) + 1  # 1-based, as in MATLAB
@@ -303,7 +300,7 @@ def _build_results(cfg, dr, n_pulses, material, inv_max, te_peak, tl_peak,
         "peakFluence_J_m2": dr.get("peakFluence_J_m2", dr["F_peak"]),
         "absorbedFluence_J_m2": dr.get(
             "absorbedFluence_J_m2", dr["absorbance"] * dr["F_peak"]),
-        "invThreshold_K": _INV_THRESHOLD_K,
+        "invThreshold_K": INV_THRESHOLD_K,
         "nPulses": n_pulses,
         "nInvPulses": n_inv_pulses,
         # Summary statistics
