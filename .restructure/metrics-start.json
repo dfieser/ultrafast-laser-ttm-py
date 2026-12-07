@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "04caf9c",
+  "package_loc": 8705,
+  "test_functions": 198,
+  "ruff_findings": 1,
+  "ruff_rules": {
+    "RUF100": 1
+  },
+  "radon_avg_cc": 5.11,
+  "radon_blocks": 175,
+  "radon_grade_C_or_worse": 17,
+  "radon_worst": {
+    "_depth_profile": 75,
+    "_surface_point": 37,
+    "validate_config": 32,
+    "scanning_chunk": 30,
+    "_single_pulse": 30,
+    "plot_depth_profile": 22,
+    "_solve_independent": 21,
+    "_radial_profile": 21,
+    "_cmd_describe": 18,
+    "_inversion_quantifier": 17,
+    "_apply_overrides": 17,
+    "resolve_material": 17
+  },
+  "pylint_duplicate_blocks_6_lines": 16,
+  "circular_imports": 0,
+  "suppressions_src": 3,
+  "broad_except_src": 2,
+  "vulture_true_dead": 0,
+  "coverage_pct": 74,
+  "tests_passed": 226,
+  "tests_failed": 0,
+  "coverage_note": "kernels 10% and plotting 20%: numba-jitted code is not traced, plots off in tests",
+  "suite": "pytest -m \"slow or not slow\" with coverage, 959 s"
+}
