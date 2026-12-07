@@ -95,9 +95,7 @@ def case_tag(cfg: dict) -> str:
 def apply_case_tag(cfg: dict, filename: str) -> str:
     """Prefix ``caseTag__`` when the config carries a case tag."""
     tag = case_tag(cfg)
-    if tag:
-        return f"{tag}__{filename}"
-    return filename
+    return f"{tag}__{filename}" if tag else filename
 
 
 def results_envelope(solver: str, solver_id: str, *, cfg: dict, material,
