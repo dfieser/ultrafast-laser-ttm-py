@@ -95,9 +95,8 @@ def deposit_shape_weight(z_grid: np.ndarray, leff: float,
     approaches Leff; on a coarser one it approaches dz/2, which is what
     made the legacy deposit over-inject energy.
     """
-    if exponential:
-        return float(trapezoid(np.exp(-z_grid / leff), z_grid))
-    return float(trapezoid((z_grid <= leff).astype(np.float64), z_grid))
+    exp_shape, box = depth_deposit_shape(z_grid, leff)
+    return float(trapezoid(exp_shape if exponential else box.astype(np.float64), z_grid))
 
 
 def deposit_amplitude(teq, t_surf, gamma: float, cl: float, leff: float,
