@@ -7,8 +7,6 @@ write a PNG, mirroring the MATLAB ``saveFigures`` behavior.
 
 from __future__ import annotations
 
-import re
-
 import numpy as np
 
 from .config import safe_tag
@@ -25,16 +23,85 @@ def _time_scale(t_end: float) -> tuple[float, str]:
     return 1e3, "ms"
 
 
+_R_SAMPLE_LABELS = ("r = 0 (center)", "r = 0.5w", "r = 1.0w", "r = 1.5w", "r = 2.0w")
+
+
 def _save_fig(fig, save_dir, name, case_tag=""):
-    """Save a figure the way the MATLAB solvers do (sanitized figure name)."""
-    if save_dir is None:
-        return None
-    tag = re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_")
-    if case_tag:
-        tag = f"{safe_tag(case_tag)}_{tag}"
-    path = f"{save_dir}/{tag}.png"
-    fig.savefig(path, dpi=150)
-    return path
+    """Save a figure as [caseTag_]name.png, the way the MATLAB solvers do."""
+    if save_dir is not None:
+        tag = f"{safe_tag(case_tag)}_{name}" if case_tag else name
+        fig.savefig(f"{save_dir}/{tag}.png", dpi=150)
+
+
+def _panel(fig, x, y, lines, fontsize, pad):
+    """The monospace parameter panel in a grey box."""
+    fig.text(x, y, "\n".join(lines), fontsize=fontsize, family="monospace", va="top",
+             bbox={"edgecolor": (0.4, 0.4, 0.4), "facecolor": (0.97, 0.97, 0.97),
+                   "pad": pad})
+
+
+def _snapshot_figs(plt, snap_te, snap_tl, snap_labels, z_grid, lz, save_dir, case_tag,
+                   *, xlabel, overlay_name, overlay_size, te_name, tl_name):
+    """First-pulse depth snapshots: a subplot grid, then all of them overlaid."""
+    n_snaps = len(snap_te)
+    n_cols = min(4, n_snaps)
+    n_rows = int(np.ceil(n_snaps / n_cols))
+    z_plot = z_grid * 1e9
+    z_max = min(500.0, lz * 1e9)
+    fig2, axes = plt.subplots(n_rows, n_cols, figsize=(12, 6.5),
+                              facecolor="w", squeeze=False,
+                              num="Depth_Profiles_First_Pulse_Snapshots", clear=True)
+    for si in range(n_snaps):
+        axs = axes[si // n_cols][si % n_cols]
+        axs.plot(z_plot, snap_te[si] - 273.15, "b-", lw=1.6, label="$T_e$")
+        axs.plot(z_plot, snap_tl[si] - 273.15, "r-", lw=1.6, label="$T_l$")
+        axs.set_xlabel(xlabel, fontsize=9)
+        axs.set_ylabel("T (°C)", fontsize=9)
+        axs.set_title(f"t = {snap_labels[si]}", fontsize=10)
+        axs.legend(loc="best", fontsize=7)
+        axs.grid(True)
+        axs.set_xlim(0, z_max)
+    for si in range(n_snaps, n_rows * n_cols):
+        axes[si // n_cols][si % n_cols].set_visible(False)
+    fig2.tight_layout()
+    _save_fig(fig2, save_dir, "Depth_Profiles_First_Pulse_Snapshots", case_tag)
+
+    fig3 = plt.figure(overlay_name, clear=True, figsize=overlay_size, facecolor="w")
+    ax3 = fig3.add_subplot(111)
+    cmap = plt.get_cmap("tab10")
+    for si in range(n_snaps):
+        color = cmap(si % 10)
+        ax3.plot(z_plot, snap_te[si] - 273.15, "-", color=color, lw=1.5,
+                 label=f"{te_name}  t={snap_labels[si]}")
+        ax3.plot(z_plot, snap_tl[si] - 273.15, "--", color=color, lw=1.2)
+    ax3.plot([], [], "k--", lw=1.2, label=f"{tl_name} (dashed)")
+    ax3.set_xlabel(xlabel, fontsize=12)
+    ax3.set_ylabel("Temperature (°C)", fontsize=12)
+    ax3.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8)
+    ax3.grid(True)
+    ax3.set_xlim(0, z_max)
+    fig3.tight_layout()
+    _save_fig(fig3, save_dir, overlay_name, case_tag)
+
+
+def _bar_fig(plt, name, n_pulses, teq_vals, tresid_vals, save_dir, case_tag, title=None):
+    """Per-pulse bars: temperature right after each pulse and after cooling."""
+    fig = plt.figure(name, clear=True, figsize=(8, 4.5), facecolor="w")
+    ax = fig.add_subplot(111)
+    x = np.arange(1, n_pulses + 1)
+    width = 0.4
+    ax.bar(x - width / 2, teq_vals - 273.15, width,
+           color=(0.9, 0.3, 0.2), label="Right After Pulse")
+    ax.bar(x + width / 2, tresid_vals - 273.15, width,
+           color=(0.2, 0.6, 0.9), label="After Cooling")
+    ax.set_xlabel("Pulse #", fontsize=12)
+    ax.set_ylabel("Temperature (°C)", fontsize=12)
+    if title:
+        ax.set_title(title, fontsize=12)
+    ax.legend(loc="upper left", fontsize=9)
+    ax.grid(True)
+    ax.set_xlim(0.4, n_pulses + 0.6)
+    _save_fig(fig, save_dir, name, case_tag)
 
 
 def plot_single_pulse(*, all_times, all_te_surf, all_tl_surf, first_pulse_center,
@@ -96,53 +163,14 @@ def plot_single_pulse(*, all_times, all_te_surf, all_tl_surf, first_pulse_center
     ]
     if inv_detected:
         lines += ["", "Inversion", f"Max (T_l - T_e):  {max_inv:.1f} °C"]
-    fig_p.text(0.05, 0.95, "\n".join(lines), fontsize=9, family="monospace",
-               va="top", bbox={"edgecolor": (0.4, 0.4, 0.4),
-                               "facecolor": (0.97, 0.97, 0.97), "pad": 10})
+    _panel(fig_p, 0.05, 0.95, lines, 9, 10)
     _save_fig(fig_p, save_dir, "Simulation_Parameters", case_tag)
 
-    # --- Plot 2: snapshot subplot grid --------------------------------------
-    n_snaps = len(snap_te)
-    if n_snaps:
-        n_cols = min(4, n_snaps)
-        n_rows = int(np.ceil(n_snaps / n_cols))
-        z_plot = z_grid * 1e9
-        z_max = min(500.0, lz * 1e9)
-        fig2, axes = plt.subplots(n_rows, n_cols, figsize=(12, 6.5),
-                                  facecolor="w", squeeze=False,
-                                  num="Depth_Profiles_First_Pulse_Snapshots", clear=True)
-        for si in range(n_snaps):
-            axs = axes[si // n_cols][si % n_cols]
-            axs.plot(z_plot, snap_te[si] - 273.15, "b-", lw=1.6, label="$T_e$")
-            axs.plot(z_plot, snap_tl[si] - 273.15, "r-", lw=1.6, label="$T_l$")
-            axs.set_xlabel("Depth z (nm)", fontsize=9)
-            axs.set_ylabel("T (°C)", fontsize=9)
-            axs.set_title(f"t = {snap_labels[si]}", fontsize=10)
-            axs.legend(loc="best", fontsize=7)
-            axs.grid(True)
-            axs.set_xlim(0, z_max)
-        for si in range(n_snaps, n_rows * n_cols):
-            axes[si // n_cols][si % n_cols].set_visible(False)
-        fig2.tight_layout()
-        _save_fig(fig2, save_dir, "Depth_Profiles_First_Pulse_Snapshots", case_tag)
-
-        # --- Plot 3: overlaid snapshots -------------------------------------
-        fig3 = plt.figure("Depth_Profiles_Overlaid", clear=True, figsize=(8, 5), facecolor="w")
-        ax3 = fig3.add_subplot(111)
-        cmap = plt.get_cmap("tab10")
-        for si in range(n_snaps):
-            color = cmap(si % 10)
-            ax3.plot(z_plot, snap_te[si] - 273.15, "-", color=color, lw=1.5,
-                     label=f"$T_e$  t={snap_labels[si]}")
-            ax3.plot(z_plot, snap_tl[si] - 273.15, "--", color=color, lw=1.2)
-        ax3.plot([], [], "k--", lw=1.2, label="$T_l$ (dashed)")
-        ax3.set_xlabel("Depth z (nm)", fontsize=12)
-        ax3.set_ylabel("Temperature (°C)", fontsize=12)
-        ax3.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8)
-        ax3.grid(True)
-        ax3.set_xlim(0, z_max)
-        fig3.tight_layout()
-        _save_fig(fig3, save_dir, "Depth_Profiles_Overlaid", case_tag)
+    # --- Plots 2-3: snapshot subplot grid, then overlaid ------------------
+    if len(snap_te):
+        _snapshot_figs(plt, snap_te, snap_tl, snap_labels, z_grid, lz, save_dir, case_tag,
+                       xlabel="Depth z (nm)", overlay_name="Depth_Profiles_Overlaid",
+                       overlay_size=(8, 5), te_name="$T_e$", tl_name="$T_l$")
 
 
 def plot_depth_profile(*, all_times, all_tl_surf, teq_vals, tresid_vals,
@@ -203,71 +231,19 @@ def plot_depth_profile(*, all_times, all_tl_surf, teq_vals, tresid_vals,
         lines += ["", "Inversion",
                   f"Max (T_l - T_e):  {max_inv:.1f} °C",
                   f"At:  {mx_v:.3g} {mx_u}"]
-    fig_p.text(0.05, 0.95, "\n".join(lines), fontsize=9.5, family="monospace",
-               va="top", bbox={"edgecolor": (0.4, 0.4, 0.4),
-                               "facecolor": (0.97, 0.97, 0.97), "pad": 10})
+    _panel(fig_p, 0.05, 0.95, lines, 9.5, 10)
     _save_fig(fig_p, save_dir, "Simulation_Parameters", case_tag)
 
     # --- Plot 1b: heat accumulation per pulse (bars) ------------------------
     if n_pulses > 1:
-        fig1b = plt.figure("Heat_Accumulation_Per_Pulse_Bar", clear=True,
-                           figsize=(8, 4.5), facecolor="w")
-        axb = fig1b.add_subplot(111)
-        x = np.arange(1, n_pulses + 1)
-        width = 0.4
-        axb.bar(x - width / 2, teq_vals - 273.15, width,
-                color=(0.9, 0.3, 0.2), label="Right After Pulse")
-        axb.bar(x + width / 2, tresid_vals - 273.15, width,
-                color=(0.2, 0.6, 0.9), label="After Cooling")
-        axb.set_xlabel("Pulse #", fontsize=12)
-        axb.set_ylabel("Temperature (°C)", fontsize=12)
-        axb.legend(loc="upper left", fontsize=9)
-        axb.grid(True)
-        axb.set_xlim(0.4, n_pulses + 0.6)
-        _save_fig(fig1b, save_dir, "Heat_Accumulation_Per_Pulse_Bar", case_tag)
+        _bar_fig(plt, "Heat_Accumulation_Per_Pulse_Bar", n_pulses, teq_vals, tresid_vals,
+                 save_dir, case_tag)
 
     # --- Plot 2: first-pulse snapshot grid + Plot 3: overlay ----------------
-    n_snaps = len(snap_te)
-    if n_snaps:
-        n_cols = min(4, n_snaps)
-        n_rows = int(np.ceil(n_snaps / n_cols))
-        z_plot = z_grid * 1e9
-        z_max = min(500.0, lz * 1e9)
-        fig2, axes = plt.subplots(n_rows, n_cols, figsize=(12, 6.5),
-                                  facecolor="w", squeeze=False,
-                                  num="Depth_Profiles_First_Pulse_Snapshots", clear=True)
-        for si in range(n_snaps):
-            axs = axes[si // n_cols][si % n_cols]
-            axs.plot(z_plot, snap_te[si] - 273.15, "b-", lw=1.6, label="$T_e$")
-            axs.plot(z_plot, snap_tl[si] - 273.15, "r-", lw=1.6, label="$T_l$")
-            axs.set_xlabel("Depth (nm)", fontsize=9)
-            axs.set_ylabel("T (°C)", fontsize=9)
-            axs.set_title(f"t = {snap_labels[si]}", fontsize=10)
-            axs.legend(loc="best", fontsize=7)
-            axs.grid(True)
-            axs.set_xlim(0, z_max)
-        for si in range(n_snaps, n_rows * n_cols):
-            axes[si // n_cols][si % n_cols].set_visible(False)
-        fig2.tight_layout()
-        _save_fig(fig2, save_dir, "Depth_Profiles_First_Pulse_Snapshots", case_tag)
-
-        fig3 = plt.figure("Depth_Profiles_Overlaid_First_Pulse", clear=True,
-                          figsize=(8.5, 5), facecolor="w")
-        ax3 = fig3.add_subplot(111)
-        cmap = plt.get_cmap("tab10")
-        for si in range(n_snaps):
-            color = cmap(si % 10)
-            ax3.plot(z_plot, snap_te[si] - 273.15, "-", color=color, lw=1.5,
-                     label=f"Electron  t={snap_labels[si]}")
-            ax3.plot(z_plot, snap_tl[si] - 273.15, "--", color=color, lw=1.2)
-        ax3.plot([], [], "k--", lw=1.2, label="Lattice (dashed)")
-        ax3.set_xlabel("Depth (nm)", fontsize=12)
-        ax3.set_ylabel("Temperature (°C)", fontsize=12)
-        ax3.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=8)
-        ax3.grid(True)
-        ax3.set_xlim(0, z_max)
-        fig3.tight_layout()
-        _save_fig(fig3, save_dir, "Depth_Profiles_Overlaid_First_Pulse", case_tag)
+    if len(snap_te):
+        _snapshot_figs(plt, snap_te, snap_tl, snap_labels, z_grid, lz, save_dir, case_tag,
+                       xlabel="Depth (nm)", overlay_name="Depth_Profiles_Overlaid_First_Pulse",
+                       overlay_size=(8.5, 5), te_name="Electron", tl_name="Lattice")
 
     # --- Plot 4: multi-pulse heat-accumulation depth profiles ---------------
     n_p_snaps = len(profile_snaps_tz)
@@ -390,8 +366,6 @@ def plot_depth_profile(*, all_times, all_tl_surf, teq_vals, tresid_vals,
         # same model _derive_radial_view applies to the snapshots.
         if n_pulses > 1:
             r_sample_factors = np.array([0.0, 0.5, 1.0, 1.5, 2.0])
-            r_sample_labels = ["r = 0 (center)", "r = 0.5w", "r = 1.0w",
-                               "r = 1.5w", "r = 2.0w"]
             fluence_at_sample = np.exp(-2.0 * r_sample_factors**2)
             fig8 = plt.figure("Residual_Temperature_vs_Pulse_Multiple_Radii", clear=True,
                               figsize=(9, 4.8), facecolor="w")
@@ -402,7 +376,7 @@ def plot_depth_profile(*, all_times, all_tl_surf, teq_vals, tresid_vals,
                 tresid_r = t0 + (tresid_vals - t0) * fluence_at_sample[ri]
                 ax8.plot(pulses, tresid_r - 273.15, "-",
                          color=cmap8(ri), lw=1.4,
-                         label=f"{r_sample_labels[ri]}  "
+                         label=f"{_R_SAMPLE_LABELS[ri]}  "
                                f"({r_sample_factors[ri] * spot_radius * 1e6:.0f} um)")
             ax8.set_xlabel("Pulse Number", fontsize=12)
             ax8.set_ylabel("Residual Temperature (°C)", fontsize=12)
@@ -462,10 +436,7 @@ def plot_radial_profile(*, all_times, all_tl_surf, r_plot_um, r_grid,
         f"Final T_resid:  {tresid_vals[-1] - 273.15:.1f} °C",
         f"Wall time:  {wall_time:.2f} s",
     ]
-    fig1.text(0.56, 0.90, "\n".join(param_lines), fontsize=9,
-              family="monospace", va="top",
-              bbox={"edgecolor": (0.4, 0.4, 0.4),
-                    "facecolor": (0.97, 0.97, 0.97), "pad": 8})
+    _panel(fig1, 0.56, 0.90, param_lines, 9, 8)
     _save_fig(fig1, save_dir, "Radial_TTM_Center_Temperature_Timeline", case_tag)
 
     # --- Plot 2: radial surface temperature buildup -------------------------
@@ -526,8 +497,6 @@ def plot_radial_profile(*, all_times, all_tl_surf, r_plot_um, r_grid,
     # --- Plot 4: heat accumulation at multiple radii ------------------------
     if n_pulses > 1:
         r_sample_factors = [0.0, 0.5, 1.0, 1.5, 2.0]
-        r_sample_labels = ["r = 0 (center)", "r = 0.5w", "r = 1.0w",
-                           "r = 1.5w", "r = 2.0w"]
         fig4 = plt.figure("Heat_Accumulation_at_Multiple_Radii", clear=True,
                           figsize=(9, 4.8), facecolor="w")
         ax4 = fig4.add_subplot(111)
@@ -537,7 +506,7 @@ def plot_radial_profile(*, all_times, all_tl_surf, r_plot_um, r_grid,
             i_nearest = int(np.argmin(np.abs(r_grid - factor * spot_radius)))
             ax4.plot(pulses, tresid_radial[:, i_nearest] - 273.15, "-",
                      color=cmap4(ri), lw=1.4,
-                     label=f"{r_sample_labels[ri]}  "
+                     label=f"{_R_SAMPLE_LABELS[ri]}  "
                            f"({r_grid[i_nearest] * 1e6:.0f} um)")
         ax4.set_xlabel("Pulse Number", fontsize=12)
         ax4.set_ylabel("Residual Temperature (°C)", fontsize=12)
@@ -551,23 +520,9 @@ def plot_radial_profile(*, all_times, all_tl_surf, r_plot_um, r_grid,
 
     # --- Plot 5: heat buildup per pulse (centre, bars) ----------------------
     if n_pulses > 1:
-        fig5 = plt.figure("Heat_Buildup_Per_Pulse_Center", clear=True,
-                          figsize=(8, 4.5), facecolor="w")
-        ax5 = fig5.add_subplot(111)
-        x = np.arange(1, n_pulses + 1)
-        width = 0.4
-        ax5.bar(x - width / 2, teq_vals - 273.15, width,
-                color=(0.9, 0.3, 0.2), label="Right After Pulse")
-        ax5.bar(x + width / 2, tresid_vals - 273.15, width,
-                color=(0.2, 0.6, 0.9), label="After Cooling")
-        ax5.set_xlabel("Pulse #", fontsize=12)
-        ax5.set_ylabel("Temperature (°C)", fontsize=12)
-        ax5.set_title(f"Heat Buildup Per Pulse (Center) - "
-                      f"{str(material).upper()}", fontsize=12)
-        ax5.legend(loc="upper left", fontsize=9)
-        ax5.grid(True)
-        ax5.set_xlim(0.4, n_pulses + 0.6)
-        _save_fig(fig5, save_dir, "Heat_Buildup_Per_Pulse_Center", case_tag)
+        _bar_fig(plt, "Heat_Buildup_Per_Pulse_Center", n_pulses, teq_vals, tresid_vals,
+                 save_dir, case_tag,
+                 title=f"Heat Buildup Per Pulse (Center) - {str(material).upper()}")
 
 
 def plot_inversion_quantifier(*, n_pulses, inv_max, tbase, te_peak, tl_peak,
@@ -834,10 +789,7 @@ def plot_surface_point(*, times, tl, t_end, teq_vals, tresid_vals,
         f"E$_{{depth}}$:  {du_depth:.3g} J/m²",
         f"Time Steps:  {nt}",
     ]
-    fig.text(0.57, 0.46, "\n".join(param_lines), fontsize=8,
-             family="monospace", va="top",
-             bbox={"edgecolor": (0.4, 0.4, 0.4),
-                   "facecolor": (0.97, 0.97, 0.97), "pad": 8})
+    _panel(fig, 0.57, 0.46, param_lines, 8, 8)
 
     if save_path is not None:
         fig.savefig(save_path, dpi=150)
