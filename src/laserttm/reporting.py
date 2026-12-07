@@ -82,14 +82,9 @@ def filename_slug(f_rep: float, tau_fwhm: float, pavg: float,
     """The ``{rate}_{width}_{power}_{spot}`` middle of every report
     filename, in display units with ``.`` spelled ``p`` so the name
     survives any filesystem."""
-    frep_v, frep_u = smart_freq(f_rep)
-    tau_v, tau_u = smart_time(tau_fwhm)
-    spot_v, spot_u = smart_length(spot_radius)
-    freq_str = (f"{frep_v:.4g}_{frep_u}").replace(".", "p")
-    pulse_str = (f"{tau_v:.4g}_{tau_u}").replace(".", "p")
-    power_str = (f"{pavg:.4g}_W").replace(".", "p")
-    spot_str = (f"{spot_v:.4g}_{spot_u}").replace(".", "p")
-    return f"{freq_str}_{pulse_str}_{power_str}_{spot_str}"
+    parts = (smart_freq(f_rep), smart_time(tau_fwhm), (pavg, "W"),
+             smart_length(spot_radius))
+    return "_".join(f"{v:.4g}_{u}".replace(".", "p") for v, u in parts)
 
 
 def case_tag(cfg: dict) -> str:
