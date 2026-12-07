@@ -65,8 +65,6 @@ from .schema import defaults as schema_defaults
 from .schema import effective_config, require_pulses
 from .units import smart_energy, smart_freq, smart_length, smart_time
 
-_DEFAULT_SNAPSHOT_DELAYS = (0.0, 0.5e-12, 1e-12, 2e-12, 5e-12, 10e-12, 50e-12, 200e-12)
-
 
 def _derive_radial_view(profile_snaps_tz, t0, spot_radius, nr_radial,
                         r_max_factor, alpha_diff, sim_duration,

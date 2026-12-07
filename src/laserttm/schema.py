@@ -58,10 +58,6 @@ __all__ = [
     "validate_config",
 ]
 
-_DEFAULT_SNAPSHOT_DELAYS = (0.0, 0.5e-12, 1e-12, 2e-12, 5e-12,
-                            10e-12, 50e-12, 200e-12)
-
-
 @dataclass(frozen=True)
 class ParamSpec:
     """One config key: what it means, what it accepts, what it defaults to."""
@@ -254,7 +250,8 @@ _CATALOG: tuple[ParamSpec, ...] = (
        default=20, minimum=2, maximum=100000, group="grid"),
     _p("snapshotDelays", "array",
        "Delays after the pulse centre at which depth snapshots are captured.",
-       unit="s", default=_DEFAULT_SNAPSHOT_DELAYS, group="grid",
+       unit="s", default=(0.0, 0.5e-12, 1e-12, 2e-12, 5e-12, 10e-12, 50e-12,
+                          200e-12), group="grid",
        affects_numerics=False,
        notes="The requested instants are added to the integrator's output "
              "times, so every delay inside the first pulse's window is "
