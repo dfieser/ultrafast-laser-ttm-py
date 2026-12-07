@@ -304,8 +304,7 @@ def _depth_profile(cfg: dict) -> dict:
     beyond = np.flatnonzero(~overlap_mask)
     first_beyond = int(beyond[0]) if beyond.size > 0 and beyond[0] > 0 else -1
 
-    n_coast_sample = min(n_diff, 50)
-    sample_interval = max(1, n_diff // n_coast_sample)
+    sample_interval = max(1, n_diff // 50)
     progress_interval = max(1, n_pulses // 20)
 
     # Incremental summaries for storeHistory=False, replicating what the

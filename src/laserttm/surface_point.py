@@ -142,8 +142,7 @@ def _surface_point(cfg: dict) -> dict:
     legacy_deposit = bool(get_cfg_field(cfg, "legacyDeposit",
                                         d["legacyDeposit"]))
     w_shape = deposit_shape_weight(z_grid, leff, depth_is_exp)
-    n_coast_sample = min(n_diff, 50)
-    sample_interval = max(1, n_diff // n_coast_sample)
+    sample_interval = max(1, n_diff // 50)
     progress_interval = max(1, n_pulses // 20)
 
     cell_times: list[np.ndarray] = []
