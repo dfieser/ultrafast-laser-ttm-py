@@ -32,7 +32,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       `_is_empty`. Transformation: Extract Function, Consolidate Duplicate.
 - [x] 7. **`physics.peak_fluence(pulse_energy, spot_radius)`.** Extract `2 Ep / (pi w^2)` from `derive_laser`;
       `schema._derived` calls it (imported inside the function). Transformation: Extract Function.
-- [ ] 8. **schema uses `physics.matlab_round` and `physics.coast_substeps`.** Three `_matlab_round` call sites
+- [x] 8. **schema uses `physics.matlab_round` and `physics.coast_substeps`.** Three `_matlab_round` call sites
       and the substep count in `_coast_fourier`; `_matlab_round` goes. Same arithmetic, so the same
       integers. Transformation: Consolidate Duplicate.
 - [ ] 9. **`physics.coast_steps_diagnostic(n_from, n_to, substeps)`.** The `coast_steps_raised` notice from

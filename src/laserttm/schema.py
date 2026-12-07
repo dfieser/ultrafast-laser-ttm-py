@@ -1242,11 +1242,6 @@ def describe_results(solver_id: str) -> list[dict[str, Any]]:
     return [f.as_dict() for f in RESULT_ENVELOPE + RESULTS[sch.id]]
 
 
-def _matlab_round(x: float) -> int:
-    """MATLAB round(): half away from zero, matching the solvers."""
-    return math.floor(x + 0.5)
-
-
 def effective_config(solver_id: str, cfg: dict | None = None) -> dict[str, Any]:
     """The config actually in force: defaults overlaid with the caller's cfg.
 
@@ -1296,13 +1291,16 @@ def pulse_count(solver_id: str, cfg: dict | None = None) -> int:
 def _pulse_count(sch: SolverSchema, merged: dict[str, Any]) -> int:
     if sch.id == "single_pulse":
         return 1
+    # The solvers' own rounding, so the count here is the count they fire.
+    from .physics import matlab_round
+
     if sch.id == "scanning_beam":
         v_scan = float(merged.get("v_scan") or 1.0)
-        return _matlab_round(
+        return matlab_round(
             float(merged["scanLength"]) / v_scan * float(merged["f_rep"]))
     if not is_empty(merged.get("nPulses")):
         return int(merged["nPulses"])
-    return _matlab_round(float(merged["simDuration"]) * float(merged["f_rep"]))
+    return matlab_round(float(merged["simDuration"]) * float(merged["f_rep"]))
 
 
 def require_pulses(solver_id: str, n_pulses: int) -> None:
@@ -1394,6 +1392,8 @@ def _coast_fourier(sch: SolverSchema, merged: dict[str, Any]):
     if sch.id not in ("surface_point", "depth_profile", "scanning_beam",
                       "inversion_quantifier"):
         return None
+    from .physics import coast_substeps
+
     mat = _material_record(merged)
     if mat is None:
         k_total = float(merged.get("kl_manual") or 174.0)
@@ -1411,7 +1411,7 @@ def _coast_fourier(sch: SolverSchema, merged: dict[str, Any]):
     trep = 1.0 / float(merged["f_rep"])
     n_diff = int(merged["Ndiff"])
     fourier = alpha * (trep / n_diff) / dz**2
-    needed = max(n_diff, math.ceil(alpha * trep / (0.5 * dz**2)))
+    needed = coast_substeps(n_diff, alpha, trep, dz)
     return fourier, needed
 
 
@@ -1538,6 +1538,8 @@ def _suggest_key(key: str, sch: SolverSchema) -> str:
 def _physics_warnings(sch: SolverSchema, resolved: dict[str, Any],
                       derived: dict[str, Any]) -> list[dict[str, Any]]:
     """Warnings a run would raise that the config alone already reveals."""
+    from .physics import matlab_round
+
     out: list[dict[str, Any]] = []
 
     threshold = _ablation_threshold(resolved)
@@ -1559,7 +1561,7 @@ def _physics_warnings(sch: SolverSchema, resolved: dict[str, Any],
     if (sch.id not in ("single_pulse", "scanning_beam")
             and is_empty(resolved.get("nPulses"))):
         periods = float(resolved["simDuration"]) * float(resolved["f_rep"])
-        n = _matlab_round(periods)
+        n = matlab_round(periods)
         if n >= 1 and abs(periods - n) > 1e-6 * max(1.0, n):
             out.append({
                 "code": "truncated_period", "key": "simDuration",
