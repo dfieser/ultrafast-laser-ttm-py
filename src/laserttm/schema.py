@@ -1673,8 +1673,6 @@ def validate_config(solver_id: str, cfg: dict | None = None) -> dict[str, Any]:
 
     # The derived quantities and the estimate need only the laser keys, so
     # an error elsewhere in the config does not cost the caller either.
-    derived = None
-    estimate = None
     try:
         derived = _derived(sch, resolved)
         estimate = estimate_run(sch.id, cfg)
