@@ -176,8 +176,6 @@ def _apply_overrides(mat: Material, overrides, needs_optical: bool) -> Material:
                 and str(get_cfg_field(overrides, "kTable", "auto")).lower() == "auto"):
             changes["measured_k_table"] = False
 
-    if not changes:
-        return mat
     return replace(mat, **changes)
 
 
