@@ -155,7 +155,11 @@ def _print_derived(report: dict) -> None:
               "first call.")
 
 
-def _cmd_validate(args: argparse.Namespace) -> int:
+def _load_config(args: argparse.Namespace) -> tuple[dict, dict] | int:
+    """The config file without its solver key, and its validation report.
+
+    On a problem, prints it and returns the exit code instead.
+    """
     # utf-8-sig transparently strips a byte-order mark, which PowerShell
     # writes by default when a config is redirected to a file.
     with open(args.config, encoding="utf-8-sig") as f:
@@ -163,18 +167,24 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     if not isinstance(cfg, dict):
         print("error: config file must contain a JSON object", file=sys.stderr)
         return 2
-    solver_id = args.solver or cfg.pop("solver", None)
-    cfg.pop("solver", None)
+    cfg_solver = cfg.pop("solver", None)
+    solver_id = args.solver or cfg_solver
     if solver_id is None:
         print("error: no solver given (use --solver or a 'solver' key in "
               "the config)", file=sys.stderr)
         return 2
-
     try:
-        report = schema.validate_config(solver_id, cfg)
+        return cfg, schema.validate_config(solver_id, cfg)
     except KeyError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 4
+
+
+def _cmd_validate(args: argparse.Namespace) -> int:
+    loaded = _load_config(args)
+    if isinstance(loaded, int):
+        return loaded
+    _, report = loaded
 
     if args.json:
         print(json.dumps(report, indent=2, default=str))
@@ -193,28 +203,12 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 def _cmd_run(args: argparse.Namespace) -> int:
     from .runtools import get_solver, save_results_npz, summarize_results
 
-    # utf-8-sig transparently strips a byte-order mark, which PowerShell
-    # writes by default when a config is redirected to a file.
-    with open(args.config, encoding="utf-8-sig") as f:
-        cfg = json.load(f)
-    if not isinstance(cfg, dict):
-        print("error: config file must contain a JSON object", file=sys.stderr)
-        return 2
-
-    cfg_solver = cfg.pop("solver", None)
-    solver_id = args.solver or cfg_solver
-    if solver_id is None:
-        print("error: no solver given (use --solver or a 'solver' key in "
-              "the config)", file=sys.stderr)
-        return 2
-
     # Check the config before spending minutes on it. A typo would otherwise
     # be ignored and the run would silently proceed on defaults.
-    try:
-        report = schema.validate_config(solver_id, cfg)
-    except KeyError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 4
+    loaded = _load_config(args)
+    if isinstance(loaded, int):
+        return loaded
+    cfg, report = loaded
     if not report["ok"]:
         print(f"{len(report['errors'])} problem(s) with the config for "
               f"'{report['solver']}':", file=sys.stderr)
@@ -234,8 +228,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     elif "makePlots" not in cfg and "saveFigures" not in cfg:
         cfg["makePlots"] = False
 
-    solver = get_solver(solver_id)
-    results = solver(cfg)
+    results = get_solver(report["solver"])(cfg)
 
     if args.out:
         if args.out.endswith(".npz"):
