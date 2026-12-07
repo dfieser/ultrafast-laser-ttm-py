@@ -343,9 +343,8 @@ def validity_diagnostics(peak_t_c: float, t_melt_c: float, material: str,
             "ablationThreshold to your own value.", key="Pavg"))
     out.extend(extra)
     if emit:
-        for d in out:
-            if d.get("level", "warning") == "warning":
-                warnings.warn(d["message"], stacklevel=2)
+        for msg in diagnostic_messages(out):
+            warnings.warn(msg, stacklevel=2)
     return out
 
 
