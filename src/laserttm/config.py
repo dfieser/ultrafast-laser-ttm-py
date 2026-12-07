@@ -26,12 +26,8 @@ def get_cfg_field(cfg: Mapping[str, Any] | None, name: str, default: Any) -> Any
     """Return ``cfg[name]`` when present and non-empty, else ``default``."""
     if not isinstance(cfg, Mapping):
         return default
-    if name not in cfg:
-        return default
-    value = cfg[name]
-    if is_empty(value):
-        return default
-    return value
+    value = cfg.get(name)
+    return default if is_empty(value) else value
 
 
 _TAG_UNSAFE = re.compile(r"[^\w.\-]+")
