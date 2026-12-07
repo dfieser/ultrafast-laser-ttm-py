@@ -3,6 +3,9 @@
 Guidance for AI coding agents working on this repository. Written to be tool
 agnostic. Human contributors should read [CONTRIBUTING.md](CONTRIBUTING.md)
 first; this file covers the constraints an agent is most likely to violate.
+Read [ARCHITECTURE.md](ARCHITECTURE.md) before adding code: it says which
+layer a change belongs in and which imports are allowed, and
+`tests/test_architecture.py` enforces it.
 
 laserttm is a Python port of the Ultrafast Laser TTM Toolbox (MATLAB),
 backing doi:10.1007/s11665-026-14738-6. Six two-temperature-model solvers for
@@ -57,7 +60,7 @@ are user visible.
 | `config.py` | MATLAB `getCfgField` semantics: missing, None and empty fall back to the default. |
 | `physics.py` | The shared closed-form identities: two-bath energetics, the pulse deposit, derived pulse-train quantities. One home each, so a correction lands everywhere at once. |
 | `kernels.py` | Numba-jitted numerics, line-faithful to MATLAB. Treat as frozen. |
-| `reporting.py` | The report-file conventions: output directory, filename slug, caseTag prefix, banner header, XY table. The basenames tests assert are built here. |
+| `reporting.py` | The output conventions: output directory, filename slug, caseTag prefix, banner header, XY table, plot switches, and the results envelope every solver opens its results with. The basenames tests assert are built here. |
 | `runtools.py` | Solver registry and result serialization. |
 | `cli.py`, `mcp_server.py` | The two machine-facing front ends. |
 | `plotting.py`, `progress.py`, `units.py` | Figures, the progress window, display-unit selection. |

@@ -57,7 +57,7 @@ No dead code was proven unused, and no import path moves, so there are no re-exp
 - [x] 12. `tests/test_architecture.py` also bans what was removed (plus the storeHistory figure notice outside `reporting`): a `trapezoid` shim outside `physics`,
       a `"contractVersion"` literal outside `reporting` and `inversion_quantifier`, a
       `"coast_steps_raised"` literal outside `physics`.
-- [ ] 13. Point `AGENTS.md` at `ARCHITECTURE.md` ("Read ARCHITECTURE.md before adding code").
+- [x] 13. Point `AGENTS.md` at `ARCHITECTURE.md` ("Read ARCHITECTURE.md before adding code").
       CI already runs the whole suite, so the architecture test runs on every push and pull request.
 
 ## Phase 6: verify and report
