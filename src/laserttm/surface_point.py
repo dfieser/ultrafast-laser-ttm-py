@@ -275,13 +275,9 @@ def _surface_point(cfg: dict) -> dict:
         tl = np.concatenate([
             arr for pair in zip(cell_tl, cell_coast_tl) for arr in pair
         ])
-        pulse_start_idx = np.zeros(n_pulses, dtype=np.int64)
-        ptr = 0
-        for p in range(n_pulses):
-            pulse_start_idx[p] = ptr
-            ptr += cell_times[p].size
-            ptr += cell_coast_t[p].size
-        nt = ptr
+        pulse_end_idx = np.cumsum([a.size + b.size
+                                   for a, b in zip(cell_times, cell_coast_t)])
+        nt = times.size
         t_end = times[nt - 1]
     else:
         times = np.empty(0)
@@ -301,8 +297,7 @@ def _surface_point(cfg: dict) -> dict:
         te_final = te[-1]
         tl_final = tl[-1]
 
-        peak_pulse0 = int(np.searchsorted(pulse_start_idx, idx_te_peak,
-                                          side="right") - 1)
+        peak_pulse0 = int(np.searchsorted(pulse_end_idx, idx_te_peak, side="right"))
         peak_pulse = peak_pulse0 + 1  # 1-based, as in the MATLAB contract
         t_peak_local_val, t_peak_local_unit = smart_time(
             times[idx_te_peak] - pulse_center_t[peak_pulse0]
