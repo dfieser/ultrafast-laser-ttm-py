@@ -1296,6 +1296,10 @@ def _pulse_count(sch: SolverSchema, merged: dict[str, Any]) -> int:
     return matlab_round(float(merged["simDuration"]) * float(merged["f_rep"]))
 
 
+_SCAN_FIX = ("Lengthen scanLength, lower v_scan, or raise f_rep so that "
+             "scanLength / v_scan * f_rep is at least 1.")
+
+
 def require_pulses(solver_id: str, n_pulses: int) -> None:
     """Reject a config that rounds to no pulses, before the solver runs.
 
@@ -1306,8 +1310,7 @@ def require_pulses(solver_id: str, n_pulses: int) -> None:
     if n_pulses >= 1:
         return
     if solver_id == "scanning_beam":
-        fix = ("Lengthen scanLength, lower v_scan, or raise f_rep so that "
-               "scanLength / v_scan * f_rep is at least 1.")
+        fix = _SCAN_FIX
     else:
         fix = ("Raise simDuration to at least one pulse period, 1 / f_rep, "
                "or set nPulses. For N pulses use nPulses = N.")
@@ -1685,16 +1688,15 @@ def validate_config(solver_id: str, cfg: dict | None = None) -> dict[str, Any]:
     # here, where the fix can be named.
     if estimate and estimate["nPulses"] < 1:
         if sch.id == "scanning_beam":
-            fix = ("Lengthen scanLength, lower v_scan, or raise f_rep so that "
-                   "scanLength / v_scan * f_rep is at least 1.")
+            key, fix = "scanLength", _SCAN_FIX
         else:
-            fix = ("Raise simDuration to at least one pulse period, "
-                   "1 / f_rep, or set nPulses = N for N pulses.")
+            key, fix = "simDuration", ("Raise simDuration to at least one pulse "
+                                       "period, 1 / f_rep, or set nPulses = N for "
+                                       "N pulses.")
         errors.append({
             "code": "no_pulses",
-            "key": "scanLength" if sch.id == "scanning_beam" else "simDuration",
-            "value": resolved.get(
-                "scanLength" if sch.id == "scanning_beam" else "simDuration"),
+            "key": key,
+            "value": resolved.get(key),
             "message": "This config simulates 0 pulses, so there is nothing "
                        "to solve.",
             "suggestion": fix,
