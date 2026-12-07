@@ -22,7 +22,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       parsed with `ast`, plus `__init__._SOLVER_EXPORTS` and `__all__` against `runtools._REGISTRY`.
       The code already satisfies every rule, so the test enforces from the start instead of warning.
       Transformation: Add Fitness Test.
-- [ ] 3. **Remove the unused `noqa: DTZ005`** in `reporting.py:106` so `ruff check` passes.
+- [x] 3. **Remove the unused `noqa: DTZ005`** in `reporting.py:106` so `ruff check` passes.
       Transformation: Remove Dead Suppression.
 - [ ] 4. **One `trapezoid` shim.** `surface_point.py`, `depth_profile.py`, `single_pulse.py` import
       `physics.trapezoid` and drop their copies. Transformation: Consolidate Duplicate.

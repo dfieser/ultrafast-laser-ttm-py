@@ -103,7 +103,7 @@ def write_header(fid, title: str, *extra_lines: str) -> None:
     fid.write(_RULE)
     fid.write(f"  {title}\n")
     # Local wall-clock on purpose, matching the MATLAB reference output
-    fid.write(f"  Generated: {datetime.now():%Y-%m-%d %H:%M:%S}\n")  # noqa: DTZ005
+    fid.write(f"  Generated: {datetime.now():%Y-%m-%d %H:%M:%S}\n")
     for line in extra_lines:
         fid.write(line + "\n")
     fid.write(_RULE + "\n")
