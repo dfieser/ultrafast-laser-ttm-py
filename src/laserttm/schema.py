@@ -1337,12 +1337,15 @@ def derived_quantities(solver_id: str, cfg: dict | None = None) -> dict[str, Any
 
 
 def _derived(sch: SolverSchema, merged: dict[str, Any]) -> dict[str, Any]:
+    # NumPy, not numba: the shared formula costs no kernel load.
+    from .physics import peak_fluence
+
     pavg = float(merged["Pavg"])
     f_rep = float(merged["f_rep"])
     w = float(merged["spotRadius"])
     absorbance = float(merged["absorbance"])
     ep = pavg / f_rep
-    f_peak = 2.0 * ep / (math.pi * w**2)
+    f_peak = peak_fluence(ep, w)
     out: dict[str, Any] = {
         "pulseEnergy_J": ep,
         "peakFluence_J_m2": f_peak,

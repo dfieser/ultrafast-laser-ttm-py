@@ -30,7 +30,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       use `physics.INV_THRESHOLD_K`. Transformation: Inline Alias.
 - [x] 6. **`config.is_empty`.** Extract the empty test from `get_cfg_field`; `schema.py` uses it and drops
       `_is_empty`. Transformation: Extract Function, Consolidate Duplicate.
-- [ ] 7. **`physics.peak_fluence(pulse_energy, spot_radius)`.** Extract `2 Ep / (pi w^2)` from `derive_laser`;
+- [x] 7. **`physics.peak_fluence(pulse_energy, spot_radius)`.** Extract `2 Ep / (pi w^2)` from `derive_laser`;
       `schema._derived` calls it (imported inside the function). Transformation: Extract Function.
 - [ ] 8. **schema uses `physics.matlab_round` and `physics.coast_substeps`.** Three `_matlab_round` call sites
       and the substep count in `_coast_fourier`; `_matlab_round` goes. Same arithmetic, so the same

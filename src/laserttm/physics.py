@@ -204,6 +204,15 @@ class DerivedLaser:
     n_pulses: int | None     # round(simDuration * f_rep), None if untimed
 
 
+def peak_fluence(pulse_energy: float, spot_radius: float) -> float:
+    """Peak fluence of a Gaussian beam, 2 Ep / (pi w0^2) [J/m^2].
+
+    The one copy of the expression: the solvers reach it through
+    derive_laser, and schema.derived_quantities calls it directly.
+    """
+    return 2.0 * pulse_energy / (np.pi * spot_radius**2)
+
+
 def derive_laser(*, pavg: float, f_rep: float, spot_radius: float,
                  absorbance: float, t0_c: float, gamma: float, g_ep: float,
                  sim_duration: float | None = None,
@@ -217,7 +226,7 @@ def derive_laser(*, pavg: float, f_rep: float, spot_radius: float,
     """
     t0 = t0_c + 273.15
     ep = pavg / f_rep
-    f_peak = 2.0 * ep / (np.pi * spot_radius**2)
+    f_peak = peak_fluence(ep, spot_radius)
     if n_pulses is not None:
         count: int | None = int(n_pulses)
     elif sim_duration is not None:
