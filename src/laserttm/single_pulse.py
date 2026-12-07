@@ -249,8 +249,7 @@ def _single_pulse(cfg: dict) -> dict:
 
     # ==================  Post-processing  ===================================
     d_t_surf = all_tl_surf - all_te_surf
-    inv_threshold = INV_THRESHOLD_K
-    inversion_mask = d_t_surf > inv_threshold
+    inversion_mask = d_t_surf > INV_THRESHOLD_K
     first_pulse_center = pulse_offset
 
     if inversion_mask.any():
@@ -440,7 +439,7 @@ def _single_pulse(cfg: dict) -> dict:
         # A temperature difference: the Kelvin spelling is canonical and
         # numerically identical to maxInv_C, which stays for compatibility.
         "maxInv_K": max_inv,
-        "invThreshold_K": inv_threshold,
+        "invThreshold_K": INV_THRESHOLD_K,
         "tInvOnset_s": t_inv_onset if inv_detected else float("nan"),
         "tMaxInv_s": t_inv_max if inv_detected else float("nan"),
         # Surface traces and the depth snapshots, for consumers that

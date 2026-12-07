@@ -274,7 +274,6 @@ def _depth_profile(cfg: dict) -> dict:
     te_peak_per_pulse = np.zeros(n_pulses)
     tl_peak_per_pulse = np.zeros(n_pulses)
 
-    inv_threshold_pp = INV_THRESHOLD_K
     inv_max_per_pulse = np.zeros(n_pulses)
     t_max_inv_per_pulse = np.full(n_pulses, np.nan)
     t_inv_onset_per_pulse = np.full(n_pulses, np.nan)
@@ -391,8 +390,8 @@ def _depth_profile(cfg: dict) -> dict:
         max_inv_idx = int(np.argmax(d_t_inv))
         max_inv = d_t_inv[max_inv_idx]
         inv_max_per_pulse[np_i - 1] = max_inv
-        if max_inv > inv_threshold_pp:
-            inv_indices = np.flatnonzero(d_t_inv > inv_threshold_pp)
+        if max_inv > INV_THRESHOLD_K:
+            inv_indices = np.flatnonzero(d_t_inv > INV_THRESHOLD_K)
 
             # Refine the peak time and value with the parabola through the
             # three samples around the discrete maximum, fitted in time
@@ -412,7 +411,7 @@ def _depth_profile(cfg: dict) -> dict:
             if i_first > 0:
                 t1, t2 = t_sol[i_first - 1], t_sol[i_first]
                 d1, d2 = d_t_inv[i_first - 1], d_t_inv[i_first]
-                frac = np.clip((inv_threshold_pp - d1) / (d2 - d1), 0.0, 1.0)
+                frac = np.clip((INV_THRESHOLD_K - d1) / (d2 - d1), 0.0, 1.0)
                 t_onset_interp = t1 + frac * (t2 - t1)
             else:
                 t_onset_interp = t_sol[i_first]
@@ -423,7 +422,7 @@ def _depth_profile(cfg: dict) -> dict:
             if i_last < d_t_inv.size - 1:
                 t1, t2 = t_sol[i_last], t_sol[i_last + 1]
                 d1, d2 = d_t_inv[i_last], d_t_inv[i_last + 1]
-                frac = np.clip((inv_threshold_pp - d1) / (d2 - d1), 0.0, 1.0)
+                frac = np.clip((INV_THRESHOLD_K - d1) / (d2 - d1), 0.0, 1.0)
                 t_end_interp = t1 + frac * (t2 - t1)
             else:
                 t_end_interp = t_sol[i_last]

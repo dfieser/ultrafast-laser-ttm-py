@@ -96,12 +96,11 @@ def _inversion_quantifier(cfg: dict) -> dict:
     # ==================  Inversion analysis  ================================
     print("\n--- Inversion Analysis ---")
 
-    inv_threshold = INV_THRESHOLD_K
-    has_inversion = inv_max > inv_threshold
+    has_inversion = inv_max > INV_THRESHOLD_K
     n_inv_pulses = int(np.sum(has_inversion))
     inv_pulse_idx = np.flatnonzero(has_inversion) + 1  # 1-based, as in MATLAB
 
-    print(f"  Pulses with inversion (Tl-Te > {inv_threshold:.1f} K): "
+    print(f"  Pulses with inversion (Tl-Te > {INV_THRESHOLD_K:.1f} K): "
           f"{n_inv_pulses} / {n_pulses}")
 
     if n_inv_pulses == 0:
@@ -119,7 +118,7 @@ def _inversion_quantifier(cfg: dict) -> dict:
             fid.write(f"--- Material: {str(material).upper()} ---\n\n")
             fid.write(f"  Pulses analyzed:  {n_pulses}\n")
             fid.write(f"  Pulses with inversion (Tl-Te > "
-                      f"{inv_threshold:.1f} K): 0\n\n")
+                      f"{INV_THRESHOLD_K:.1f} K): 0\n\n")
             fid.write("  No significant inversion detected in any pulse.\n")
             fid.write("  Possible causes: pulse energy too low, spatial grid\n")
             fid.write("  too coarse to resolve it, or pulse width too long\n")
