@@ -32,6 +32,7 @@ from .kernels import (
 from .materials import k_model_name, k_table, resolve_material
 from .physics import (
     coast_steps_diagnostics,
+    coast_substeps,
     deposit_amplitude,
     deposit_pulse,
     deposit_shape_weight,
@@ -124,7 +125,6 @@ class _Setup:
     w_shape: float
     legacy_deposit: bool
     # Time stepping
-    f_target: float
     n_diff: int
     n_diff_rad: int
     dt_floor_abs: float
@@ -173,7 +173,7 @@ def _solve_scale(s: _Setup, st: _State, progress: ProgressReporter) -> None:
     fluence range.
     """
     t0, gamma, cl, g_ep = s.t0, s.gamma, s.cl, s.g_ep
-    k_tab_t, k_tab_k, alpha_l, f_target = s.k_tab_t, s.k_tab_k, s.alpha_l, s.f_target
+    k_tab_t, k_tab_k, alpha_l = s.k_tab_t, s.k_tab_k, s.alpha_l
     n_pulses, trep, tau_fwhm, dz, dr = s.n_pulses, s.trep, s.tau_fwhm, s.dz, s.dr
     pulse_offset, store_history = s.pulse_offset, s.store_history
 
@@ -218,8 +218,7 @@ def _solve_scale(s: _Setup, st: _State, progress: ProgressReporter) -> None:
             tz = deposit_pulse(tz, teq, s.exp_decay_z, s.box_mask_z,
                                s.depth_is_exp, amplitude=amp)
 
-            n_diff_local = max(s.n_diff, int(np.ceil(
-                alpha_l * coast_gap / (f_target * dz**2))))
+            n_diff_local = coast_substeps(s.n_diff, alpha_l, coast_gap, dz)
             n_sample = min(n_diff_local, 50)
             sample_int = max(1, n_diff_local // n_sample)
             tz, c_t, c_tl = cn_coast_kt(
@@ -238,8 +237,7 @@ def _solve_scale(s: _Setup, st: _State, progress: ProgressReporter) -> None:
             tr_surf = t0 + (tr_surf - t0) * survival
 
             # Radial CN diffusion (cylindrical coordinates)
-            n_rad_steps = max(s.n_diff_rad, int(np.ceil(
-                alpha_l * coast_gap / (f_target * dr**2))))
+            n_rad_steps = coast_substeps(s.n_diff_rad, alpha_l, coast_gap, dr)
             dt_rad = coast_gap / n_rad_steps
             tr_surf = radial_coast_kt(
                 tr_surf, n_rad_steps, dt_rad, dr, t0, cl, k_tab_t, k_tab_k)
@@ -276,7 +274,7 @@ def _solve_independent(s: _Setup, st: _State, progress: ProgressReporter) -> Non
     diffusion that the scaled mode does not need.
     """
     t0, gamma, cl, g_ep = s.t0, s.gamma, s.cl, s.g_ep
-    k_tab_t, k_tab_k, alpha_l, f_target = s.k_tab_t, s.k_tab_k, s.alpha_l, s.f_target
+    k_tab_t, k_tab_k, alpha_l = s.k_tab_t, s.k_tab_k, s.alpha_l
     n_pulses, trep, tau_fwhm, dz, dr = s.n_pulses, s.trep, s.tau_fwhm, s.dz, s.dr
     pulse_offset, store_history, nr = s.pulse_offset, s.store_history, s.nr
 
@@ -330,8 +328,7 @@ def _solve_independent(s: _Setup, st: _State, progress: ProgressReporter) -> Non
         coast_gap = t_next_start - t_fine_end_center
 
         if coast_gap > 0:
-            n_diff_local = max(s.n_diff, int(np.ceil(
-                alpha_l * coast_gap / (f_target * dz**2))))
+            n_diff_local = coast_substeps(s.n_diff, alpha_l, coast_gap, dz)
             dt_diff = coast_gap / n_diff_local
             n_sample = min(n_diff_local, 50)
             sample_int = max(1, n_diff_local // n_sample)
@@ -347,8 +344,7 @@ def _solve_independent(s: _Setup, st: _State, progress: ProgressReporter) -> Non
 
             # --- Phase 3: radial CN diffusion ---
             tr_pre = te_all.copy()
-            n_rad_steps = max(s.n_diff_rad, int(np.ceil(
-                alpha_l * coast_gap / (f_target * dr**2))))
+            n_rad_steps = coast_substeps(s.n_diff_rad, alpha_l, coast_gap, dr)
             dt_rad = coast_gap / n_rad_steps
             tr_surf = radial_coast_kt(
                 te_all, n_rad_steps, dt_rad, dr, t0, cl, k_tab_t, k_tab_k)
@@ -481,9 +477,8 @@ def _radial_profile(cfg: dict) -> dict:
     dr = r_max / (nr - 1)
 
     # Adaptive CN substep counts (target Fourier number <= 0.5)
-    f_target = 0.5
-    n_diff = max(n_diff_min, int(np.ceil(alpha_l * trep / (f_target * dz**2))))
-    n_diff_rad = max(10, int(np.ceil(alpha_l * trep / (f_target * dr**2))))
+    n_diff = coast_substeps(n_diff_min, alpha_l, trep, dz)
+    n_diff_rad = coast_substeps(10, alpha_l, trep, dr)
 
     print(f"  Material:       {str(material).upper()}")
     print(f"  Conductivity:   {k_model_name(mat)}")
@@ -534,7 +529,7 @@ def _radial_profile(cfg: dict) -> dict:
         depth_is_exp=depth_is_exp, exp_decay_z=exp_decay_z,
         box_mask_z=box_mask_z,
         leff=leff, w_shape=w_shape, legacy_deposit=legacy_deposit,
-        f_target=f_target, n_diff=n_diff, n_diff_rad=n_diff_rad,
+        n_diff=n_diff, n_diff_rad=n_diff_rad,
         dt_floor_abs=dt_floor_abs, pulse_fine_win=pulse_fine_win,
         relax_tol=relax_tol, relax_max_t=relax_max_t,
         store_history=store_history, progress_interval=progress_interval,
