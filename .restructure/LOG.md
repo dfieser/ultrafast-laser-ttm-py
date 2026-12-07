@@ -84,3 +84,54 @@ changed.
 - Cost of step 8: `pulse_count`, `estimate_run` and `derived_quantities` load NumPy on first call in
   a fresh process, about 0.2 s. `validate_config` already did; `describe` and `list` still load
   nothing numeric.
+
+## 2026-12-07: over-engineering audit, ponytail/2026-12-07 (on top of restructure/2026-12-06)
+
+Three read-only reviewers covered the contract and domain modules, the six solvers, and the output,
+interface and tooling code. Each cut below is its own commit and leaves behavior unchanged. Net:
+-185 lines (-147 in the package).
+
+### Applied
+
+- `units`: one prefix ladder for `smart_time`, `smart_energy`, `smart_length`.
+- `config.get_cfg_field`, `schema._effective`, `schema.validate_config` and `require_pulses`
+  (shared scanning fix text), `_p = ParamSpec`, dead stores, a redundant kind test.
+- `materials`: the no-change early return. `physics`: the validity warnings go through
+  `diagnostic_messages`; `deposit_shape_weight` reuses `depth_deposit_shape`.
+- Solvers: `radial_profile` calls `physics.coast_substeps` instead of six inline copies;
+  `scanning_beam` uses `depth_deposit_shape`; `surface_point` finds its peak pulse with
+  `cumsum`/`searchsorted`; the coast sample interval is `max(1, n_diff // 50)`; unused
+  snapshot-delay constants and local threshold aliases are gone.
+- `reporting`: `report_file` opens `os.devnull` when the report is off; `filename_slug` and
+  `apply_case_tag` are shorter. `cli`/`mcp_server` import `schema` once; `cli` has one config
+  loader for `validate` and `run`.
+- `plotting`: `_snapshot_figs`, `_bar_fig`, `_panel` and one radius-label constant replace
+  repeated code; `_save_fig` drops a regex that changed none of its literal names.
+- Tooling: the unused `fixture_loader` fixture, the benchmark's registration global, and the
+  gallery's depth-profile run whose results nothing read.
+
+### Checked
+
+- Old against new on randomized inputs: unit formatters (200,000), `filename_slug` (100,000),
+  every public schema function (41,472 configs), material resolution (90 cases).
+- All six solvers on 26 configs: every results key bit-identical to the commit before the
+  solver cuts.
+- 41 figures from all six solvers: PNG bytes identical with the clock frozen (one panel prints
+  the wall time).
+- The CLI on 42 `validate`/`run` invocations: same stdout, stderr and exit codes; written
+  results equal apart from wall time. `docs/results-contract.md` regenerates unchanged.
+
+### Skipped
+
+- Public names (`schema.UNITS`, `runtools.SOLVERS`, the `fourier_max` parameter): the public
+  API is additive only.
+- Changes in behavior: the hardcoded fallbacks `or 174.0`, `or 2.54e6` and `or 80` in
+  `schema` (they differ only for an explicit 0); dropping `get_solver` from the MCP
+  `start_run` (reorders an error message); the peak-pulse search in `depth_profile` (it
+  differs when the electron peak falls in a coast sample).
+- Judgment calls: `radial_profile._Setup` stays a frozen dataclass rather than a
+  `SimpleNamespace`; `first_pulse_center` keeps its name; the laser lines of the parameter
+  panels stay inline (a helper would take eleven arguments); a computed `__all__` hides the
+  exports from static tools.
+- Candidates that would need a new shared helper: domain sizing (4 copies), the Gaussian
+  fluence ratio (3), history stitching (8), and the `depth_profile`/`single_pulse` Jacobian.
