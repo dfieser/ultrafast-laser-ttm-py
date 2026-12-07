@@ -1,0 +1,205 @@
+##### stdout
+=== Radial Surface TTM Pulsed Laser Calculator ===
+  Material:       W
+  Conductivity:   measured k(T) table (tungsten)
+  Mode:           scale
+  Radial points:  8  (0 to 400 um)
+  Pulses:         2  (simDuration=2e-06 s)
+  Spot Radius:    80 um
+  Depth CN steps: 549  (f=0.500)
+  Radial CN steps:10  (f=0.002)
+  Lateral diff:   11.71 um  (spot: 80 um)
+  Running single center-point simulation...
+  Wall time: <T> s
+
+============================================================
+  Radial Surface TTM Calculator — Results
+============================================================
+  Material:              W
+  Mode:                  scale
+  gamma [J m^-3 K^-2]:  137.30
+  Cl    [J m^-3 K^-1]:  2.5400e+06
+  G     [W m^-3 K^-1]:  1.6500e+17
+  kl    [W m^-1 K^-1]:  174.0
+------------------------------------------------------------
+  Avg Power:             50 W
+  Rep Rate:              1 MHz
+  Pulse Energy:          50 uJ
+  Pulse Width (FWHM):    500 fs
+  Spot Radius:           80 um
+  Fluence (peak):        0.49736 J/cm^2
+  Absorbance:            0.55
+------------------------------------------------------------
+  Pulses simulated:      2
+  Simulation duration:   2 us
+  Radial nodes:          8
+  Wall time:             <T> s
+------------------------------------------------------------
+  Peak Teq (center):     8696.2 C
+  Final Tresid (center): 149.7 C
+============================================================
+
+  Output written to: <OUT>/TTM_Radial_Result_1_MHz_500_fs_50_W_80_um_2p_gaussian.txt
+
+
+##### warnings
+UserWarning: Peak lattice temperature 8696 C exceeds the melting point of W (3422 C). The model has no phase change or ablation, so temperatures above the melting point are not physical: the fluence is above the melting threshold for these settings. First on pulse 1.
+UserWarning: Peak fluence 0.497 J/cm^2 exceeds the single-shot ablation threshold of W (0.44 J/cm^2). The model has no ablation, so the run describes deposited energy, not the material's response.
+##### file TTM_Radial_Result_1_MHz_500_fs_50_W_80_um_2p_gaussian.txt
+============================================================
+  Radial Surface TTM Calculator — Output
+  Generated: <DATE>
+  Mode: scale
+============================================================
+
+--- Material: W ---
+  gamma = 137.30  J m^-3 K^-2
+  Cl    = 2.5400e+06  J m^-3 K^-1
+  G     = 1.6500e+17  W m^-3 K^-1
+  kl    = 174.0  W m^-1 K^-1
+
+--- Laser ---
+  Average Power:   50 W
+  Rep Rate:        1 MHz
+  Pulse Energy:    50 uJ
+  Pulse Width:     500 fs
+  Spot Radius:     80 um
+  Fluence (peak):  0.49736 J/cm^2
+  Absorbance:      0.55
+
+--- Results ---
+  Pulses:          2
+  Sim duration:    2 us
+  Peak Teq:        8696.2 C
+  Final Tresid:    149.7 C
+  Wall time:       <T> s
+
+--- Per-Pulse Data ---
+  Pulse 1: Teq=8646.82 C, Tresid=96.98 C
+  Pulse 2: Teq=8696.21 C, Tresid=149.70 C
+
+--- Final Radial Profile (r [um] | T [C]) ---
+  r =     0.00 um :  T = 149.70 C
+  r =    57.14 um :  T = 71.65 C
+  r =   114.29 um :  T = 27.84 C
+  r =   171.43 um :  T = 25.06 C
+  r =   228.57 um :  T = 25.00 C
+  r =   285.71 um :  T = 25.00 C
+  r =   342.86 um :  T = 25.00 C
+  r =   400.00 um :  T = 25.00 C
+##### results
+results = dict[32]
+results.solver = str 'Radial'
+results.solverId = str 'radial_profile'
+results.contractVersion = str 'v1'
+results.material = str 'W'
+results.caseTag = str ''
+results.resolvedConfig = dict[40]
+results.resolvedConfig.material = str 'W'
+results.resolvedConfig.gamma = NoneType None
+results.resolvedConfig.Cl = NoneType None
+results.resolvedConfig.G = NoneType None
+results.resolvedConfig.kl = NoneType None
+results.resolvedConfig.T_melt_C = NoneType None
+results.resolvedConfig.kTable = str 'auto'
+results.resolvedConfig.gamma_manual = float 137.3
+results.resolvedConfig.Cl_manual = float 2540000.0
+results.resolvedConfig.G_manual = float 1.65e+17
+results.resolvedConfig.kl_manual = float 174.0
+results.resolvedConfig.Pavg = float 50.0
+results.resolvedConfig.spotRadius = float 8e-05
+results.resolvedConfig.f_rep = float 1000000.0
+results.resolvedConfig.tau_FWHM = float 5e-13
+results.resolvedConfig.pulseProfile = str 'gaussian'
+results.resolvedConfig.absorbance = float 0.55
+results.resolvedConfig.T0_C = float 25.0
+results.resolvedConfig.simDuration = float 2e-06
+results.resolvedConfig.nPulses = int 2
+results.resolvedConfig.Leff = float 1e-07
+results.resolvedConfig.depthProfile = str 'exponential'
+results.resolvedConfig.dzTarget = float 5e-07
+results.resolvedConfig.Ndiff = int 100
+results.resolvedConfig.Nr = int 8
+results.resolvedConfig.rMax_factor = float 5.0
+results.resolvedConfig.radialSolveMode = str 'scale'
+results.resolvedConfig.earlyStopMeltRadius_um = float 0.0
+results.resolvedConfig.earlyStopT_melt_C = NoneType None
+results.resolvedConfig.earlyStopCheckInterval = int 100
+results.resolvedConfig.legacyDeposit = bool False
+results.resolvedConfig.ablationThreshold = NoneType None
+results.resolvedConfig.storeHistory = bool True
+results.resolvedConfig.makePlots = bool False
+results.resolvedConfig.saveFigures = bool False
+results.resolvedConfig.outputDir = str '<OUT>'
+results.resolvedConfig.caseTag = str ''
+results.resolvedConfig.showProgress = bool False
+results.resolvedConfig.verbose = bool True
+results.resolvedConfig.writeReport = bool True
+results.materialProps = dict[12]
+results.materialProps.material = str 'w'
+results.materialProps.gamma = float 137.3
+results.materialProps.Cl = float 2540000.0
+results.materialProps.G = float 1.65e+17
+results.materialProps.kTotal_W_mK = float 174.0
+results.materialProps.ke0_W_mK = float 150.0
+results.materialProps.kLattice_W_mK = float 24.0
+results.materialProps.alpha_opt_1_m = float 58800000.0
+results.materialProps.delta_opt_m = float 1.7006802721088437e-08
+results.materialProps.Tmelt_C = float 3422.0
+results.materialProps.ablationThreshold_J_m2 = float 4400.0
+results.materialProps.kModel = str 'measured k(T) table (tungsten)'
+results.warnings = list[2]
+results.warnings[0] = str 'Peak lattice temperature 8696 C exceeds the melting point of W (3422 C). The model has no phase change or ablation, so temperatures above the melting point are not physical: the fluence is above the melting threshold for these settings. First on pulse 1.'
+results.warnings[1] = str "Peak fluence 0.497 J/cm^2 exceeds the single-shot ablation threshold of W (0.44 J/cm^2). The model has no ablation, so the run describes deposited energy, not the material's response."
+results.diagnostics = list[3]
+results.diagnostics[0] = dict[5]
+results.diagnostics[0].code = str 'above_melting'
+results.diagnostics[0].level = str 'warning'
+results.diagnostics[0].message = str 'Peak lattice temperature 8696 C exceeds the melting point of W (3422 C). The model has no phase change or ablation, so temperatures above the melting point are not physical: the fluence is above the melting threshold for these settings. First on pulse 1.'
+results.diagnostics[0].suggestion = str 'Lower Pavg, raise f_rep or enlarge spotRadius until peakTl_C stays below Tmelt_C.'
+results.diagnostics[0].key = str 'Pavg'
+results.diagnostics[1] = dict[5]
+results.diagnostics[1].code = str 'above_ablation'
+results.diagnostics[1].level = str 'warning'
+results.diagnostics[1].message = str "Peak fluence 0.497 J/cm^2 exceeds the single-shot ablation threshold of W (0.44 J/cm^2). The model has no ablation, so the run describes deposited energy, not the material's response."
+results.diagnostics[1].suggestion = str 'Bring the peak fluence under the threshold, or set ablationThreshold to your own value.'
+results.diagnostics[1].key = str 'Pavg'
+results.diagnostics[2] = dict[5]
+results.diagnostics[2].code = str 'coast_steps_raised'
+results.diagnostics[2].level = str 'info'
+results.diagnostics[2].message = str 'Ndiff was raised from 100 to 549 depth substeps per period to keep the coast Fourier number at 0.5.'
+results.diagnostics[2].suggestion = str 'Set Ndiff to this value or more to silence the notice.'
+results.diagnostics[2].key = str 'Ndiff'
+results.Tmelt_C = float 3422.0
+results.meltDetected = bool True
+results.meltPulse = int 1
+results.pulseEnergy_J = float 5e-05
+results.peakFluence_J_m2 = float 4973.5919716217295
+results.absorbedFluence_J_m2 = float 2735.4755843919515
+results.NdiffUsed = int 549
+results.mode = str 'scale'
+results.nPulses = int 2
+results.nPulsesRequested = int 2
+results.earlyStopped = bool False
+results.peakTeq_C = float64 8696.210780210802
+results.peakTl_C = float64 8696.210780210802
+results.finalResid_C = float64 149.7018210086697
+results.TeqVals_C = ndarray(2,) f sum=17343.026447889337 min=8646.815667678535 max=8696.210780210802
+results.TresidVals_C = ndarray(2,) f sum=246.67964310274704 min=96.97782209407734 max=149.7018210086697
+results.wallTime_s = <T>
+results.outputFile = str '<OUT>/TTM_Radial_Result_1_MHz_500_fs_50_W_80_um_2p_gaussian.txt'
+results.outputDir = str '<OUT>'
+results.inputConfig = dict[10]
+results.inputConfig.material = str 'W'
+results.inputConfig.tau_FWHM = float 5e-13
+results.inputConfig.spotRadius = float 8e-05
+results.inputConfig.makePlots = bool False
+results.inputConfig.showProgress = bool False
+results.inputConfig.Pavg = float 50.0
+results.inputConfig.f_rep = float 1000000.0
+results.inputConfig.nPulses = int 2
+results.inputConfig.Nr = int 8
+results.inputConfig.outputDir = str '<OUT>'
+results.rGrid_um = ndarray(8,) f sum=1600.0000000000002 min=0.0 max=400.0
+results.finalRadialProfile_C = ndarray(8,) f sum=374.2512611629818 min=25.0 max=149.7018210086697
+results.spotRadius_um = float 80.0

@@ -1,0 +1,215 @@
+##### stdout
+Starting Surface TTM Pulsed Laser Calculator...
+  Diffusion: kl=174.0 W/mK, alpha=6.850e-05 m^2/s, L=59.0 um, dz=500.00 nm
+  Running pulse-by-pulse simulation (2 pulses)...
+  Simulation wall time: <T> s
+
+============================================================
+  Surface TTM Pulsed Laser Calculator Results
+============================================================
+  Material:                 W
+  gamma (J m^-3 K^-2):     137.30
+  Cl    (J m^-3 K^-1):     2.5400e+06
+  G     (W m^-3 K^-1):     1.6500e+17
+  kl    (W m^-1 K^-1):     174.0
+  alpha (m^2/s):           6.8504e-05
+------------------------------------------------------------
+  Incident Fluence F:      0.49736 J/cm^2
+  Absorbed Areal Energy:   2735.5 J/m^2
+  Absorbed Vol. Energy:    2.7355e+10 J/m^3
+  tau_e-ph (at T0):        248.1 fs
+------------------------------------------------------------
+  Diffusion domain:        59.0 um  (119 nodes, dz=500.0 nm)
+  Depth profile:           exponential
+  Diff steps/period:       549
+------------------------------------------------------------
+  Number of Pulses:        2
+  Time Steps:              1018
+  Simulation Duration:     2 us
+------------------------------------------------------------
+  Peak Electron Temp:      18867.75 deg C  (pulse 2, 512.5 fs from center)
+  Peak Lattice Temp:       8611.94 deg C
+  Final Electron Temp:     150.35 deg C
+  Final Lattice Temp:      150.35 deg C
+  Final Residual (surf):   150.35 deg C  (after diffusion)
+------------------------------------------------------------
+  E_absorbed (areal):     5471 J/m^2
+  E_depth (areal):        5469 J/m^2
+  (Note: mismatch is expected in hybrid 0D+1D model)
+============================================================
+
+  Output written to: <OUT>/TTM_1_MHz_500_fs_50_W_80_um_2p_gaussian.txt
+
+##### warnings
+UserWarning: Peak lattice temperature 8612 C exceeds the melting point of W (3422 C). The model has no phase change or ablation, so temperatures above the melting point are not physical: the fluence is above the melting threshold for these settings. First on pulse 1.
+UserWarning: Peak fluence 0.497 J/cm^2 exceeds the single-shot ablation threshold of W (0.44 J/cm^2). The model has no ablation, so the run describes deposited energy, not the material's response.
+##### file TTM_1_MHz_500_fs_50_W_80_um_2p_gaussian.txt
+============================================================
+  Surface TTM Pulsed Laser Calculator — Output
+  Generated: <DATE>
+============================================================
+
+--- Laser Parameters ---
+  Average Power:         50 W
+  Repetition Rate:       1 MHz
+  Pulse Energy:          50 uJ
+  Pulse Width (FWHM):    500 fs
+  Pulse Profile:         gaussian
+  Spot Radius:           80 um
+  Fluence (peak):        0.49736 J/cm^2
+  Absorbance:            0.55
+  Effective Thickness:   100 nm
+  Initial Temperature:   25.00 deg C
+
+--- Simulation Settings ---
+  Material:              W
+  Number of Pulses:      2
+  Time Steps:            1018
+  Simulation Duration:   2 us
+  Depth Profile:         exponential
+  Depth Nodes:           119
+  Diff Steps/Period:     549
+
+--- Results ---
+  Peak Electron Temp:    18867.75 deg C  (pulse 2, 512.5 fs from center)
+  Peak Lattice Temp:     8611.94 deg C
+  Final Electron Temp:   150.35 deg C
+  Final Lattice Temp:    150.35 deg C
+  Final Residual (surf): 150.35 deg C
+
+--- Energy and Pulse Accumulation ---
+  E_absorbed (areal):    5471 J/m^2
+  E_depth (areal):       5469 J/m^2
+  Pulse 1: Teq=8646.82 deg C, Tresid=98.43 deg C
+  Pulse 2: Teq=8697.21 deg C, Tresid=150.35 deg C
+
+============================================================
+  XY Data: Time (s) | Te (deg C) | Tl (deg C)
+============================================================
+              Time_s           Te_degC           Tl_degC
+  0.000000000000e+00         25.000000         25.000000
+  1.250000000000e-14         25.000000         25.000000
+  2.500000000000e-14         25.000000         25.000000
+<... 1012 rows ...>
+  1.965392584206e-06        152.108907        152.108907
+  1.983607013571e-06        151.172298        151.172298
+  2.000000000000e-06        150.348498        150.348498
+##### results
+results = dict[41]
+results.solver = str 'SurfacePoint'
+results.solverId = str 'surface_point'
+results.contractVersion = str 'v1'
+results.material = str 'W'
+results.caseTag = str ''
+results.resolvedConfig = dict[35]
+results.resolvedConfig.material = str 'W'
+results.resolvedConfig.gamma = NoneType None
+results.resolvedConfig.Cl = NoneType None
+results.resolvedConfig.G = NoneType None
+results.resolvedConfig.kl = NoneType None
+results.resolvedConfig.T_melt_C = NoneType None
+results.resolvedConfig.kTable = str 'auto'
+results.resolvedConfig.gamma_manual = float 137.3
+results.resolvedConfig.Cl_manual = float 2540000.0
+results.resolvedConfig.G_manual = float 1.65e+17
+results.resolvedConfig.kl_manual = float 174.0
+results.resolvedConfig.Pavg = float 50.0
+results.resolvedConfig.spotRadius = float 8e-05
+results.resolvedConfig.f_rep = float 1000000.0
+results.resolvedConfig.tau_FWHM = float 5e-13
+results.resolvedConfig.pulseProfile = str 'gaussian'
+results.resolvedConfig.absorbance = float 0.55
+results.resolvedConfig.T0_C = float 25.0
+results.resolvedConfig.simDuration = float 2e-06
+results.resolvedConfig.nPulses = int 2
+results.resolvedConfig.Leff = float 1e-07
+results.resolvedConfig.depthProfile = str 'exponential'
+results.resolvedConfig.dzTarget = float 5e-07
+results.resolvedConfig.Ndiff = int 100
+results.resolvedConfig.legacyDeposit = bool False
+results.resolvedConfig.ablationThreshold = NoneType None
+results.resolvedConfig.storeHistory = bool True
+results.resolvedConfig.makePlots = bool False
+results.resolvedConfig.saveFigures = bool False
+results.resolvedConfig.outputDir = str '<OUT>'
+results.resolvedConfig.caseTag = str ''
+results.resolvedConfig.showProgress = bool False
+results.resolvedConfig.verbose = bool True
+results.resolvedConfig.writeReport = bool True
+results.resolvedConfig.reportHistory = bool True
+results.materialProps = dict[12]
+results.materialProps.material = str 'w'
+results.materialProps.gamma = float 137.3
+results.materialProps.Cl = float 2540000.0
+results.materialProps.G = float 1.65e+17
+results.materialProps.kTotal_W_mK = float 174.0
+results.materialProps.ke0_W_mK = float 150.0
+results.materialProps.kLattice_W_mK = float 24.0
+results.materialProps.alpha_opt_1_m = float 58800000.0
+results.materialProps.delta_opt_m = float 1.7006802721088437e-08
+results.materialProps.Tmelt_C = float 3422.0
+results.materialProps.ablationThreshold_J_m2 = float 4400.0
+results.materialProps.kModel = str 'constant k = 174.0 W/mK'
+results.warnings = list[2]
+results.warnings[0] = str 'Peak lattice temperature 8612 C exceeds the melting point of W (3422 C). The model has no phase change or ablation, so temperatures above the melting point are not physical: the fluence is above the melting threshold for these settings. First on pulse 1.'
+results.warnings[1] = str "Peak fluence 0.497 J/cm^2 exceeds the single-shot ablation threshold of W (0.44 J/cm^2). The model has no ablation, so the run describes deposited energy, not the material's response."
+results.diagnostics = list[3]
+results.diagnostics[0] = dict[5]
+results.diagnostics[0].code = str 'above_melting'
+results.diagnostics[0].level = str 'warning'
+results.diagnostics[0].message = str 'Peak lattice temperature 8612 C exceeds the melting point of W (3422 C). The model has no phase change or ablation, so temperatures above the melting point are not physical: the fluence is above the melting threshold for these settings. First on pulse 1.'
+results.diagnostics[0].suggestion = str 'Lower Pavg, raise f_rep or enlarge spotRadius until peakTl_C stays below Tmelt_C.'
+results.diagnostics[0].key = str 'Pavg'
+results.diagnostics[1] = dict[5]
+results.diagnostics[1].code = str 'above_ablation'
+results.diagnostics[1].level = str 'warning'
+results.diagnostics[1].message = str "Peak fluence 0.497 J/cm^2 exceeds the single-shot ablation threshold of W (0.44 J/cm^2). The model has no ablation, so the run describes deposited energy, not the material's response."
+results.diagnostics[1].suggestion = str 'Bring the peak fluence under the threshold, or set ablationThreshold to your own value.'
+results.diagnostics[1].key = str 'Pavg'
+results.diagnostics[2] = dict[5]
+results.diagnostics[2].code = str 'coast_steps_raised'
+results.diagnostics[2].level = str 'info'
+results.diagnostics[2].message = str 'Ndiff was raised from 100 to 549 substeps per period to keep the coast Fourier number at 0.5.'
+results.diagnostics[2].suggestion = str 'Set Ndiff to this value or more to silence the notice.'
+results.diagnostics[2].key = str 'Ndiff'
+results.Tmelt_C = float 3422.0
+results.meltDetected = bool True
+results.meltPulse = int 1
+results.pulseEnergy_J = float 5e-05
+results.peakFluence_J_m2 = float 4973.5919716217295
+results.absorbedFluence_J_m2 = float 2735.4755843919515
+results.NdiffUsed = int 549
+results.TePeakPerPulse_C = ndarray(2,) f sum=37729.57802181075 min=18861.823908932834 max=18867.754112877912
+results.TlPeakPerPulse_C = ndarray(2,) f sum=17173.120177060693 min=8561.182542660306 max=8611.937634400385
+results.outputFile = str '<OUT>/TTM_1_MHz_500_fs_50_W_80_um_2p_gaussian.txt'
+results.outputDir = str '<OUT>'
+results.inputConfig = dict[9]
+results.inputConfig.material = str 'W'
+results.inputConfig.tau_FWHM = float 5e-13
+results.inputConfig.spotRadius = float 8e-05
+results.inputConfig.makePlots = bool False
+results.inputConfig.showProgress = bool False
+results.inputConfig.Pavg = float 50.0
+results.inputConfig.f_rep = float 1000000.0
+results.inputConfig.nPulses = int 2
+results.inputConfig.outputDir = str '<OUT>'
+results.time_s = ndarray(1018,) f sum=0.0005651027445962503 min=0.0 max=2e-06
+results.Te_K = ndarray(1018,) f sum=9625166.700505788 min=298.15 max=19140.904112877914
+results.Tl_K = ndarray(1018,) f sum=1435142.9942948474 min=298.15 max=8885.087634400385
+results.Te_C = ndarray(1018,) f sum=9347100.000505786 min=25.0 max=18867.754112877912
+results.Tl_C = ndarray(1018,) f sum=1157076.2942948474 min=25.0 max=8611.937634400385
+results.nPulses = int 2
+results.peakPulse = int 2
+results.peakTe_C = float64 18867.754112877912
+results.peakTl_C = float64 8611.937634400385
+results.finalTe_C = float64 150.34849777856635
+results.finalTl_C = float64 150.34849777856635
+results.finalResid_C = float64 150.34849777856635
+results.wallTime_s = <T>
+results.TeqVals_C = ndarray(2,) f sum=17344.024532780673 min=8646.815667678535 max=8697.208865102139
+results.TresidVals_C = ndarray(2,) f sum=248.77921743116957 min=98.43071965260322 max=150.34849777856635
+results.absorbedAreal_J_m2 = float 5470.951170446128
+results.depthEnergy_J_m2 = float64 5469.088937881344
+results.energyMismatch_pct = float64 0.03403855210487895
+results.makePlots = bool False
+results.saveFigures = bool False

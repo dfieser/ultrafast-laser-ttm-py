@@ -1,0 +1,193 @@
+##### stdout
+  storeHistory=False: time-history figures disabled.
+Starting Surface TTM Pulsed Laser Calculator...
+  Diffusion: kl=174.0 W/mK, alpha=6.850e-05 m^2/s, L=50.5 um, dz=500.00 nm
+  Running pulse-by-pulse simulation (2 pulses)...
+  Simulation wall time: <T> s
+
+============================================================
+  Surface TTM Pulsed Laser Calculator Results
+============================================================
+  Material:                 W
+  gamma (J m^-3 K^-2):     137.30
+  Cl    (J m^-3 K^-1):     2.5400e+06
+  G     (W m^-3 K^-1):     1.6500e+17
+  kl    (W m^-1 K^-1):     174.0
+  alpha (m^2/s):           6.8504e-05
+------------------------------------------------------------
+  Incident Fluence F:      0.0019894 J/cm^2
+  Absorbed Areal Energy:   10.942 J/m^2
+  Absorbed Vol. Energy:    1.0942e+08 J/m^3
+  tau_e-ph (at T0):        248.1 fs
+------------------------------------------------------------
+  Diffusion domain:        50.5 um  (102 nodes, dz=500.0 nm)
+  Depth profile:           exponential
+  Diff steps/period:       110
+------------------------------------------------------------
+  Number of Pulses:        2
+  Time Steps:              1060
+  Simulation Duration:     400 ns
+------------------------------------------------------------
+  Peak Electron Temp:      670.09 deg C  (pulse 2, 250 fs from center)
+  Peak Lattice Temp:       68.00 deg C
+  Final Electron Temp:     26.12 deg C
+  Final Lattice Temp:      26.12 deg C
+  Final Residual (surf):   26.12 deg C  (after diffusion)
+------------------------------------------------------------
+  E_absorbed (areal):     21.88 J/m^2
+  E_depth (areal):        21.88 J/m^2
+  (Note: mismatch is expected in hybrid 0D+1D model)
+============================================================
+
+  Output written to: <OUT>/TTM_5_MHz_500_fs_1_W_80_um_2p_gaussian.txt
+
+##### warnings
+##### file TTM_5_MHz_500_fs_1_W_80_um_2p_gaussian.txt
+============================================================
+  Surface TTM Pulsed Laser Calculator — Output
+  Generated: <DATE>
+============================================================
+
+--- Laser Parameters ---
+  Average Power:         1 W
+  Repetition Rate:       5 MHz
+  Pulse Energy:          200 nJ
+  Pulse Width (FWHM):    500 fs
+  Pulse Profile:         gaussian
+  Spot Radius:           80 um
+  Fluence (peak):        0.0019894 J/cm^2
+  Absorbance:            0.55
+  Effective Thickness:   100 nm
+  Initial Temperature:   25.00 deg C
+
+--- Simulation Settings ---
+  Material:              W
+  Number of Pulses:      2
+  Time Steps:            1060
+  Simulation Duration:   400 ns
+  Depth Profile:         exponential
+  Depth Nodes:           102
+  Diff Steps/Period:     110
+
+--- Results ---
+  Peak Electron Temp:    670.09 deg C  (pulse 2, 250 fs from center)
+  Peak Lattice Temp:     68.00 deg C
+  Final Electron Temp:   26.12 deg C
+  Final Lattice Temp:    26.12 deg C
+  Final Residual (surf): 26.12 deg C
+
+--- Energy and Pulse Accumulation ---
+  E_absorbed (areal):    21.88 J/m^2
+  E_depth (areal):       21.88 J/m^2
+  Pulse 1: Teq=67.35 deg C, Tresid=25.66 deg C
+  Pulse 2: Teq=68.00 deg C, Tresid=26.12 deg C
+
+  storeHistory=False: the per-sample time series was not retained,
+  so no XY table is written.
+##### results
+results = dict[41]
+results.solver = str 'SurfacePoint'
+results.solverId = str 'surface_point'
+results.contractVersion = str 'v1'
+results.material = str 'W'
+results.caseTag = str ''
+results.resolvedConfig = dict[35]
+results.resolvedConfig.material = str 'W'
+results.resolvedConfig.gamma = NoneType None
+results.resolvedConfig.Cl = NoneType None
+results.resolvedConfig.G = NoneType None
+results.resolvedConfig.kl = NoneType None
+results.resolvedConfig.T_melt_C = NoneType None
+results.resolvedConfig.kTable = str 'auto'
+results.resolvedConfig.gamma_manual = float 137.3
+results.resolvedConfig.Cl_manual = float 2540000.0
+results.resolvedConfig.G_manual = float 1.65e+17
+results.resolvedConfig.kl_manual = float 174.0
+results.resolvedConfig.Pavg = float 1.0
+results.resolvedConfig.spotRadius = float 8e-05
+results.resolvedConfig.f_rep = float 5000000.0
+results.resolvedConfig.tau_FWHM = float 5e-13
+results.resolvedConfig.pulseProfile = str 'gaussian'
+results.resolvedConfig.absorbance = float 0.55
+results.resolvedConfig.T0_C = float 25.0
+results.resolvedConfig.simDuration = float 4e-07
+results.resolvedConfig.nPulses = int 2
+results.resolvedConfig.Leff = float 1e-07
+results.resolvedConfig.depthProfile = str 'exponential'
+results.resolvedConfig.dzTarget = float 5e-07
+results.resolvedConfig.Ndiff = int 100
+results.resolvedConfig.legacyDeposit = bool False
+results.resolvedConfig.ablationThreshold = NoneType None
+results.resolvedConfig.storeHistory = bool False
+results.resolvedConfig.makePlots = bool False
+results.resolvedConfig.saveFigures = bool True
+results.resolvedConfig.outputDir = str '<OUT>'
+results.resolvedConfig.caseTag = str ''
+results.resolvedConfig.showProgress = bool False
+results.resolvedConfig.verbose = bool True
+results.resolvedConfig.writeReport = bool True
+results.resolvedConfig.reportHistory = bool True
+results.materialProps = dict[12]
+results.materialProps.material = str 'w'
+results.materialProps.gamma = float 137.3
+results.materialProps.Cl = float 2540000.0
+results.materialProps.G = float 1.65e+17
+results.materialProps.kTotal_W_mK = float 174.0
+results.materialProps.ke0_W_mK = float 150.0
+results.materialProps.kLattice_W_mK = float 24.0
+results.materialProps.alpha_opt_1_m = float 58800000.0
+results.materialProps.delta_opt_m = float 1.7006802721088437e-08
+results.materialProps.Tmelt_C = float 3422.0
+results.materialProps.ablationThreshold_J_m2 = float 4400.0
+results.materialProps.kModel = str 'constant k = 174.0 W/mK'
+results.warnings = list[0]
+results.diagnostics = list[1]
+results.diagnostics[0] = dict[5]
+results.diagnostics[0].code = str 'coast_steps_raised'
+results.diagnostics[0].level = str 'info'
+results.diagnostics[0].message = str 'Ndiff was raised from 100 to 110 substeps per period to keep the coast Fourier number at 0.5.'
+results.diagnostics[0].suggestion = str 'Set Ndiff to this value or more to silence the notice.'
+results.diagnostics[0].key = str 'Ndiff'
+results.Tmelt_C = float 3422.0
+results.meltDetected = bool False
+results.meltPulse = int 0
+results.pulseEnergy_J = float 2e-07
+results.peakFluence_J_m2 = float 19.894367886486915
+results.absorbedFluence_J_m2 = float 10.941902337567804
+results.NdiffUsed = int 110
+results.TePeakPerPulse_C = ndarray(2,) f sum=1339.7781422292069 min=669.6873334501171 max=670.0908087790897
+results.TlPeakPerPulse_C = ndarray(2,) f sum=135.35063140014722 min=67.3473888417484 max=68.00324255839882
+results.outputFile = str '<OUT>/TTM_5_MHz_500_fs_1_W_80_um_2p_gaussian.txt'
+results.outputDir = str '<OUT>'
+results.inputConfig = dict[11]
+results.inputConfig.material = str 'W'
+results.inputConfig.tau_FWHM = float 5e-13
+results.inputConfig.spotRadius = float 8e-05
+results.inputConfig.makePlots = bool False
+results.inputConfig.showProgress = bool False
+results.inputConfig.Pavg = float 1.0
+results.inputConfig.f_rep = float 5000000.0
+results.inputConfig.storeHistory = bool False
+results.inputConfig.saveFigures = bool True
+results.inputConfig.nPulses = int 2
+results.inputConfig.outputDir = str '<OUT>'
+results.time_s = ndarray(0,) f
+results.Te_K = ndarray(0,) f
+results.Tl_K = ndarray(0,) f
+results.Te_C = ndarray(0,) f
+results.Tl_C = ndarray(0,) f
+results.nPulses = int 2
+results.peakPulse = int 2
+results.peakTe_C = float 670.0908087790897
+results.peakTl_C = float 68.00324255839882
+results.finalTe_C = float64 26.121886855181742
+results.finalTl_C = float64 26.121886855181742
+results.finalResid_C = float64 26.121886855181742
+results.wallTime_s = <T>
+results.TeqVals_C = ndarray(2,) f sum=135.35064348165656 min=67.34739483672342 max=68.00324864493314
+results.TresidVals_C = ndarray(2,) f sum=51.77921808627582 min=25.657331231094076 max=26.121886855181742
+results.absorbedAreal_J_m2 = float 21.883804681784504
+results.depthEnergy_J_m2 = float64 21.88380516660754
+results.energyMismatch_pct = float64 2.2154421677494155e-06
+results.makePlots = bool False
+results.saveFigures = bool False

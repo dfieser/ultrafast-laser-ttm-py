@@ -1,0 +1,196 @@
+##### stdout
+  [W] v=1 m/s, P=1W, f=5e+06 Hz, spot=80um, 20 pulses
+  Wall time: <T> s
+  Surface data saved to: <OUT>/TTMmov_5_MHz_500_fs_1_W_80_um_1_mps_20p_surface.mat
+
+##### warnings
+##### file TTMmov_5_MHz_500_fs_1_W_80_um_1_mps_20p.txt
+============================================================
+  Moving Laser TTM — Output
+  Generated: <DATE>
+============================================================
+
+--- Material: W ---
+  gamma = 137.30  J m^-3 K^-2
+  Cl    = 2.5400e+06  J m^-3 K^-1
+  G     = 1.6500e+17  W m^-3 K^-1
+  kl    = 174.0  W m^-1 K^-1
+
+--- Laser ---
+  Average Power:   1 W
+  Rep Rate:        5 MHz
+  Pulse Energy:    200 nJ
+  Pulse Width:     500 fs
+  Spot Radius:     80 um
+  Fluence (peak):  0.0019894 J/cm^2
+  Absorbance:      0.55
+
+--- Scan ---
+  Scan Speed:      1 m/s
+  Scan Length:     0.004 mm
+  Pulse Spacing:   0.2 um
+
+--- Results ---
+  Pulses:          20
+  Sim Duration:    4 us
+  Peak Temp:       71.7 C
+  Wall time:       <T> s
+##### file TTMmov_5_MHz_500_fs_1_W_80_um_1_mps_20p_surface.mat
+##### results
+results = dict[41]
+results.solver = str 'ScanningBeam'
+results.solverId = str 'scanning_beam'
+results.contractVersion = str 'v1'
+results.material = str 'W'
+results.caseTag = str ''
+results.resolvedConfig = dict[39]
+results.resolvedConfig.material = str 'W'
+results.resolvedConfig.gamma = NoneType None
+results.resolvedConfig.Cl = NoneType None
+results.resolvedConfig.G = NoneType None
+results.resolvedConfig.kl = NoneType None
+results.resolvedConfig.T_melt_C = NoneType None
+results.resolvedConfig.kTable = str 'auto'
+results.resolvedConfig.gamma_manual = float 137.3
+results.resolvedConfig.Cl_manual = float 2540000.0
+results.resolvedConfig.G_manual = float 1.65e+17
+results.resolvedConfig.kl_manual = float 174.0
+results.resolvedConfig.Pavg = float 1.0
+results.resolvedConfig.spotRadius = float 8e-05
+results.resolvedConfig.f_rep = float 5000000.0
+results.resolvedConfig.tau_FWHM = float 5e-13
+results.resolvedConfig.pulseProfile = str 'gaussian'
+results.resolvedConfig.absorbance = float 0.55
+results.resolvedConfig.T0_C = float 25.0
+results.resolvedConfig.v_scan = float 1.0
+results.resolvedConfig.scanLength = float 4e-06
+results.resolvedConfig.Leff = float 1e-07
+results.resolvedConfig.depthProfile = str 'exponential'
+results.resolvedConfig.dzTarget = float 5e-07
+results.resolvedConfig.Ndiff = int 100
+results.resolvedConfig.NadiPerGap = int 10
+results.resolvedConfig.legacyDeposit = bool False
+results.resolvedConfig.ablationThreshold = NoneType None
+results.resolvedConfig.Nx = int 120
+results.resolvedConfig.Ny = int 60
+results.resolvedConfig.xPad = float 3.0
+results.resolvedConfig.yExtent = float 5.0
+results.resolvedConfig.mapSnapshotPulses = NoneType None
+results.resolvedConfig.makePlots = bool False
+results.resolvedConfig.saveFigures = bool False
+results.resolvedConfig.outputDir = str '<OUT>'
+results.resolvedConfig.caseTag = str ''
+results.resolvedConfig.showProgress = bool False
+results.resolvedConfig.verbose = bool True
+results.resolvedConfig.writeReport = bool True
+results.materialProps = dict[12]
+results.materialProps.material = str 'w'
+results.materialProps.gamma = float 137.3
+results.materialProps.Cl = float 2540000.0
+results.materialProps.G = float 1.65e+17
+results.materialProps.kTotal_W_mK = float 174.0
+results.materialProps.ke0_W_mK = float 150.0
+results.materialProps.kLattice_W_mK = float 24.0
+results.materialProps.alpha_opt_1_m = float 58800000.0
+results.materialProps.delta_opt_m = float 1.7006802721088437e-08
+results.materialProps.Tmelt_C = float 3422.0
+results.materialProps.ablationThreshold_J_m2 = float 4400.0
+results.materialProps.kModel = str 'constant k = 174.0 W/mK'
+results.warnings = list[0]
+results.diagnostics = list[0]
+results.Tmelt_C = float 3422.0
+results.meltDetected = bool False
+results.meltPulse = int 0
+results.pulseEnergy_J = float 2e-07
+results.peakFluence_J_m2 = float 19.894367886486915
+results.absorbedFluence_J_m2 = float 10.941902337567804
+results.Tpeak_map = ndarray(60, 120) f sum=2155400.1528276056 min=298.15 max=344.8692708217087
+results.Tsurf = ndarray(60, 120) f sum=2147645.8203194058 min=298.1499999999999 max=303.27715865196467
+results.peakT_history = ndarray(20,) f sum=6858.482657262164 min=339.89346292775804 max=344.8692708217087
+results.Tpeak_map_C = ndarray(60, 120) f sum=188720.1528276059 min=25.0 max=71.71927082170873
+results.Tsurf_C = ndarray(60, 120) f sum=180965.82031940584 min=24.999999999999943 max=30.12715865196469
+results.peakT_history_C = ndarray(20,) f sum=1395.4826572621648 min=66.74346292775806 max=71.71927082170873
+results.xGrid = ndarray(120,) f sum=0.00023999999999999776 min=-0.00024000000000000003 max=0.00024400000000000002
+results.yGrid = ndarray(60,) f sum=-6.505213034913027e-19 min=-0.0004 max=0.0004
+results.beamX_m = ndarray(20,) f sum=3.7999999999999995e-05 min=0.0 max=3.8e-06
+results.mapSnapshotPulses = ndarray(0,) i
+results.mapSnapshotTimes_s = ndarray(0,) f
+results.TsurfSnapshots_C = ndarray(0, 60, 120) f
+results.nPulses = int 20
+results.peakT_C = float 71.71927082170873
+results.peakTl_C = float 71.71927082170873
+results.pulseSpacing = float 2e-07
+results.simDuration_s = float 4e-06
+results.wallTime = <T>
+results.wallTime_s = <T>
+results.dTeq_single = float64 42.347394836723424
+results.params = dict[32]
+results.params.material = str 'W'
+results.params.kTable = str 'auto'
+results.params.gamma_manual = float 137.3
+results.params.Cl_manual = float 2540000.0
+results.params.G_manual = float 1.65e+17
+results.params.kl_manual = float 174.0
+results.params.Pavg = float 1.0
+results.params.spotRadius = float 8e-05
+results.params.f_rep = float 5000000.0
+results.params.tau_FWHM = float 5e-13
+results.params.pulseProfile = str 'gaussian'
+results.params.absorbance = float 0.55
+results.params.T0_C = float 25.0
+results.params.v_scan = float 1.0
+results.params.scanLength = float 4e-06
+results.params.Leff = float 1e-07
+results.params.depthProfile = str 'exponential'
+results.params.dzTarget = float 5e-07
+results.params.Ndiff = int 100
+results.params.NadiPerGap = int 10
+results.params.legacyDeposit = bool False
+results.params.Nx = int 120
+results.params.Ny = int 60
+results.params.xPad = float 3.0
+results.params.yExtent = float 5.0
+results.params.makePlots = bool False
+results.params.saveFigures = bool False
+results.params.caseTag = str ''
+results.params.verbose = bool True
+results.params.writeReport = bool True
+results.params.showProgress = bool False
+results.params.outputDir = str '<OUT>'
+results.inputConfig = dict[32]
+results.inputConfig.material = str 'W'
+results.inputConfig.kTable = str 'auto'
+results.inputConfig.gamma_manual = float 137.3
+results.inputConfig.Cl_manual = float 2540000.0
+results.inputConfig.G_manual = float 1.65e+17
+results.inputConfig.kl_manual = float 174.0
+results.inputConfig.Pavg = float 1.0
+results.inputConfig.spotRadius = float 8e-05
+results.inputConfig.f_rep = float 5000000.0
+results.inputConfig.tau_FWHM = float 5e-13
+results.inputConfig.pulseProfile = str 'gaussian'
+results.inputConfig.absorbance = float 0.55
+results.inputConfig.T0_C = float 25.0
+results.inputConfig.v_scan = float 1.0
+results.inputConfig.scanLength = float 4e-06
+results.inputConfig.Leff = float 1e-07
+results.inputConfig.depthProfile = str 'exponential'
+results.inputConfig.dzTarget = float 5e-07
+results.inputConfig.Ndiff = int 100
+results.inputConfig.NadiPerGap = int 10
+results.inputConfig.legacyDeposit = bool False
+results.inputConfig.Nx = int 120
+results.inputConfig.Ny = int 60
+results.inputConfig.xPad = float 3.0
+results.inputConfig.yExtent = float 5.0
+results.inputConfig.makePlots = bool False
+results.inputConfig.saveFigures = bool False
+results.inputConfig.caseTag = str ''
+results.inputConfig.verbose = bool True
+results.inputConfig.writeReport = bool True
+results.inputConfig.showProgress = bool False
+results.inputConfig.outputDir = str '<OUT>'
+results.outPath = str '<OUT>/TTMmov_5_MHz_500_fs_1_W_80_um_1_mps_20p.txt'
+results.outputFile = str '<OUT>/TTMmov_5_MHz_500_fs_1_W_80_um_1_mps_20p.txt'
+results.outputDir = str '<OUT>'
+results.matPath = str '<OUT>/TTMmov_5_MHz_500_fs_1_W_80_um_1_mps_20p_surface.mat'

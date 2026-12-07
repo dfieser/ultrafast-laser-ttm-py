@@ -1,0 +1,166 @@
+##### stdout
+=== 1D Two-Temperature Model — Single Pulse Visualizer ===
+  Material:  W
+  Grid:      60 nodes, dz = 6.78 nm, depth = 400.0 nm
+  Skin depth (1/alpha_opt): 17.0 nm  (2.5 grid cells)
+  ke0 = 150 W/mK,  kl = 24 W/mK
+  Fluence:   0.001989 J/cm^2,  Absorbed: 0.001094 J/cm^2
+  tau_e-ph (at T0): 0.2481 ps
+  Simulating 1 pulse(s)  (120 ODEs)...
+    Pulse 1/1:  Te_peak = 1242 degC,  Tl_surf_end = 37.6 degC
+  Simulation wall time: <T> s
+
+  ** SURFACE TEMPERATURE INVERSION DETECTED (Tl > Te) **
+  Onset:          1.946 ps after pulse center
+  Max (Tl-Te):    13.9 degC  at  3.121 ps
+  At max inv:     Te = 83 degC,  Tl = 97 degC
+
+============================================================
+  1D TTM Pulsed Laser Calculator — Results
+============================================================
+  Material:                 W
+  gamma  [J m^-3 K^-2]:    137.30
+  Cl     [J m^-3 K^-1]:    2.5400e+06
+  G      [W m^-3 K^-1]:    1.6500e+17
+  ke0    [W m^-1 K^-1]:    150.0
+  kl     [W m^-1 K^-1]:    24.0
+  alpha_opt [m^-1]:        5.8800e+07  (skin depth 17.0 nm)
+------------------------------------------------------------
+  Avg Power:               1 W
+  Rep Rate:                5 MHz
+  Pulse Energy:            200 nJ
+  Pulse Width (FWHM):      500 fs
+  Spot Radius:             80 um
+  Fluence (peak):          0.0019894 J/cm^2
+  Absorbance:              0.55
+------------------------------------------------------------
+  Depth domain:            400.0 nm  (60 nodes, dz=6.8 nm)
+  Pulses simulated:        1
+  Total time points:       556
+  Wall time:               <T> s
+------------------------------------------------------------
+  Peak surface Te:         1242.2 degC  (at 184.6 fs)
+  Peak surface Tl:         98.6 degC
+  Final surface Te:        37.65 degC
+  Final surface Tl:        37.65 degC
+  Inversion onset:         1.946 ps
+  Max inversion (Tl-Te):   13.9 degC  at 3.121 ps
+  E_absorbed (areal):      10.94 J/m^2
+  E_stored   (areal):      13.06 J/m^2  (electrons 0.2115 + lattice 12.85)
+============================================================
+
+Done.
+
+##### warnings
+UserWarning: dz = 6.8 nm > delta_opt/3 = 5.7 nm. Consider increasing Nz or decreasing Lz.
+##### results
+results = dict[41]
+results.solver = str 'SinglePulse'
+results.solverId = str 'single_pulse'
+results.contractVersion = str 'v1'
+results.material = str 'W'
+results.caseTag = str ''
+results.resolvedConfig = dict[37]
+results.resolvedConfig.material = str 'W'
+results.resolvedConfig.gamma = NoneType None
+results.resolvedConfig.Cl = NoneType None
+results.resolvedConfig.G = NoneType None
+results.resolvedConfig.kl = NoneType None
+results.resolvedConfig.ke0 = NoneType None
+results.resolvedConfig.alpha_opt = NoneType None
+results.resolvedConfig.delta_opt = NoneType None
+results.resolvedConfig.T_melt_C = NoneType None
+results.resolvedConfig.kTable = str 'auto'
+results.resolvedConfig.gamma_manual = float 137.3
+results.resolvedConfig.Cl_manual = float 2540000.0
+results.resolvedConfig.G_manual = float 1.65e+17
+results.resolvedConfig.kl_manual = float 24.0
+results.resolvedConfig.ke0_manual = float 150.0
+results.resolvedConfig.alpha_opt_manual = float 58800000.0
+results.resolvedConfig.Pavg = float 1.0
+results.resolvedConfig.spotRadius = float 8e-05
+results.resolvedConfig.f_rep = float 5000000.0
+results.resolvedConfig.tau_FWHM = float 5e-13
+results.resolvedConfig.pulseProfile = str 'gaussian'
+results.resolvedConfig.absorbance = float 0.55
+results.resolvedConfig.T0_C = float 25.0
+results.resolvedConfig.Lz = float 4e-07
+results.resolvedConfig.Nz = int 60
+results.resolvedConfig.snapshotDelays = tuple[8]
+results.resolvedConfig.snapshotDelays[0] = float 0.0
+results.resolvedConfig.snapshotDelays[1] = float 5e-13
+results.resolvedConfig.snapshotDelays[2] = float 1e-12
+results.resolvedConfig.snapshotDelays[3] = float 2e-12
+results.resolvedConfig.snapshotDelays[4] = float 5e-12
+results.resolvedConfig.snapshotDelays[5] = float 1e-11
+results.resolvedConfig.snapshotDelays[6] = float 5e-11
+results.resolvedConfig.snapshotDelays[7] = float 2e-10
+results.resolvedConfig.relTol = float 1e-06
+results.resolvedConfig.absTol = float 0.1
+results.resolvedConfig.ablationThreshold = NoneType None
+results.resolvedConfig.makePlots = bool False
+results.resolvedConfig.saveFigures = bool False
+results.resolvedConfig.outputDir = str '<OUT>'
+results.resolvedConfig.caseTag = str ''
+results.resolvedConfig.verbose = bool True
+results.resolvedConfig.writeReport = bool False
+results.resolvedConfig.reportHistory = bool True
+results.resolvedConfig.showProgress = bool False
+results.materialProps = dict[12]
+results.materialProps.material = str 'w'
+results.materialProps.gamma = float 137.3
+results.materialProps.Cl = float 2540000.0
+results.materialProps.G = float 1.65e+17
+results.materialProps.kTotal_W_mK = float 174.0
+results.materialProps.ke0_W_mK = float 150.0
+results.materialProps.kLattice_W_mK = float 24.0
+results.materialProps.alpha_opt_1_m = float 58800000.0
+results.materialProps.delta_opt_m = float 1.7006802721088437e-08
+results.materialProps.Tmelt_C = float 3422.0
+results.materialProps.ablationThreshold_J_m2 = float 4400.0
+results.materialProps.kModel = str 'constant k = 174.0 W/mK'
+results.warnings = list[0]
+results.diagnostics = list[0]
+results.Tmelt_C = float 3422.0
+results.meltDetected = bool False
+results.meltPulse = int 0
+results.pulseEnergy_J = float 2e-07
+results.peakFluence_J_m2 = float 19.894367886486915
+results.absorbedFluence_J_m2 = float 10.941902337567804
+results.nPulses = int 1
+results.peakTe_C = float64 1242.1501686465353
+results.peakTl_C = float64 98.55293427326575
+results.finalTe_C = float64 37.64677557285239
+results.finalTl_C = float64 37.646775573087154
+results.finalResid_C = float64 37.646775573087154
+results.wallTime_s = <T>
+results.outputFile = NoneType None
+results.outputDir = str '<OUT>'
+results.inputConfig = dict[11]
+results.inputConfig.material = str 'W'
+results.inputConfig.tau_FWHM = float 5e-13
+results.inputConfig.spotRadius = float 8e-05
+results.inputConfig.makePlots = bool False
+results.inputConfig.showProgress = bool False
+results.inputConfig.Pavg = float 1.0
+results.inputConfig.f_rep = float 5000000.0
+results.inputConfig.writeReport = bool False
+results.inputConfig.Nz = int 60
+results.inputConfig.Lz = float 4e-07
+results.inputConfig.outputDir = str '<OUT>'
+results.invDetected = bool True
+results.maxInv_C = float64 13.855254187223295
+results.maxInv_K = float64 13.855254187223295
+results.invThreshold_K = float 0.5
+results.tInvOnset_s = float64 1.946308724832215e-12
+results.tMaxInv_s = float64 3.1208053691275165e-12
+results.time_s = ndarray(556,) f sum=8.159984252325878e-06 min=0.0 max=2.0000249999999998e-07
+results.Te_C = ndarray(556,) f sum=45585.482034297514 min=25.0 max=1242.1501686465353
+results.Tl_C = ndarray(556,) f sum=31557.324768926625 min=25.0 max=98.55293427326575
+results.zGrid_m = ndarray(60,) f sum=1.1999999999999999e-05 min=0.0 max=4e-07
+results.snapshotDelays_s = ndarray(8,) f sum=2.685e-10 min=0.0 max=2e-10
+results.TeSnapshots_C = ndarray(8, 60) f sum=38901.076704990686 min=25.000009821256867 max=1081.3034732049714
+results.TlSnapshots_C = ndarray(8, 60) f sum=16990.187684755296 min=25.000000071357988 max=98.49458646047822
+results.absorbedAreal_J_m2 = float 10.941902337567804
+results.depthEnergy_J_m2 = float64 13.060599292125529
+results.energyMismatch_pct = float64 19.363149927626523
