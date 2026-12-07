@@ -28,6 +28,7 @@ from .physics import (
     diagnostic_messages,
     energy_mismatch_pct,
     melt_pulse,
+    trapezoid,
     validity_diagnostics,
 )
 from .reporting import (
@@ -47,8 +48,6 @@ from .schema import effective_config
 from .units import smart_energy, smart_freq, smart_length, smart_time
 
 _DEFAULT_SNAPSHOT_DELAYS = (0.0, 0.5e-12, 1e-12, 2e-12, 5e-12, 10e-12, 50e-12, 200e-12)
-
-_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 def _single_pulse(cfg: dict) -> dict:
@@ -289,8 +288,8 @@ def _single_pulse(cfg: dict) -> dict:
 
     te_end = y_current[:nz]
     tl_end = y_current[nz:]
-    du_e = _trapezoid(0.5 * gamma * (te_end**2 - t0**2), z_grid)
-    du_l = _trapezoid(cl * (tl_end - t0), z_grid)
+    du_e = trapezoid(0.5 * gamma * (te_end**2 - t0**2), z_grid)
+    du_l = trapezoid(cl * (tl_end - t0), z_grid)
     du_total = du_e + du_l
     e_input = n_pulses * eabs_areal
 

@@ -32,6 +32,7 @@ from .physics import (
     energy_mismatch_pct,
     equilibrate,
     melt_pulse,
+    trapezoid,
     validity_diagnostics,
 )
 from .progress import ProgressReporter
@@ -51,10 +52,6 @@ from .reporting import (
 from .schema import defaults as schema_defaults
 from .schema import effective_config, require_pulses
 from .units import smart_energy, smart_freq, smart_length, smart_time
-
-_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
-
-
 
 
 def _surface_point(cfg: dict) -> dict:
@@ -329,7 +326,7 @@ def _surface_point(cfg: dict) -> dict:
         )
 
     # Energy conservation check (approximate in the hybrid 0D+1D model)
-    du_depth = cl * _trapezoid(tz - t0, z_grid)     # [J/m^2]
+    du_depth = cl * trapezoid(tz - t0, z_grid)     # [J/m^2]
     absorbed_areal = absorbed * leff                # [J/m^2]
     err_rel = energy_mismatch_pct(absorbed_areal, du_depth)
 

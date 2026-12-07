@@ -24,7 +24,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       Transformation: Add Fitness Test.
 - [x] 3. **Remove the unused `noqa: DTZ005`** in `reporting.py:106` so `ruff check` passes.
       Transformation: Remove Dead Suppression.
-- [ ] 4. **One `trapezoid` shim.** `surface_point.py`, `depth_profile.py`, `single_pulse.py` import
+- [x] 4. **One `trapezoid` shim.** `surface_point.py`, `depth_profile.py`, `single_pulse.py` import
       `physics.trapezoid` and drop their copies. Transformation: Consolidate Duplicate.
 - [ ] 5. **Inline the `_INV_THRESHOLD_K` aliases** in `depth_profile.py` and `inversion_quantifier.py`;
       use `physics.INV_THRESHOLD_K`. Transformation: Inline Alias.

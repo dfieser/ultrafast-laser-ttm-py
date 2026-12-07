@@ -42,6 +42,7 @@ from .physics import (
     equilibrium_temperature,
     melt_pulse,
     refine_peak,
+    trapezoid,
     validity_diagnostics,
 )
 from .progress import ProgressReporter
@@ -67,10 +68,6 @@ _DEFAULT_SNAPSHOT_DELAYS = (0.0, 0.5e-12, 1e-12, 2e-12, 5e-12, 10e-12, 50e-12, 2
 # The shared threshold under its historical local name; every use site
 # reads this alias.
 _INV_THRESHOLD_K = INV_THRESHOLD_K
-
-_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
-
-
 
 
 def _derive_radial_view(profile_snaps_tz, t0, spot_radius, nr_radial,
@@ -466,7 +463,7 @@ def _depth_profile(cfg: dict) -> dict:
         tl_end_fine = y_sol[-1, nz:]
         t_equil_fine = 0.5 * (te_end_fine + tl_end_fine)
 
-        utot = _trapezoid(
+        utot = trapezoid(
             bath_energy_density(te_end_fine, tl_end_fine, gamma, cl),
             z_grid) / lz
         teq = equilibrium_temperature(utot, gamma, cl)
@@ -624,7 +621,7 @@ def _depth_profile(cfg: dict) -> dict:
     pk_te_v, pk_te_u = smart_time(t_peak_te_rel)
 
     e_input = n_pulses * eabs_areal
-    du_depth = cl * _trapezoid(tz_diff - t0, z_grid_diff)
+    du_depth = cl * trapezoid(tz_diff - t0, z_grid_diff)
 
     # ==================  Print results  =====================================
     print("\n============================================================")
