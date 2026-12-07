@@ -1,8 +1,8 @@
 """Regenerate the README gallery figures.
 
 Python port of the MATLAB repo's docs/assets/generate_gallery.m: runs the
-four baseline solver configurations from examples/ (plots off), caches the
-results under outputs/gallery_cache.npz, and renders the gallery images in
+baseline surface-point, radial-profile and scanning-beam configurations from
+examples/ (plots off), caches the results under outputs/gallery_cache.npz, and renders the gallery images in
 docs/assets/ in light and dark variants:
 
     fig_single_pulse[-dark].png       single-pulse electron-lattice dynamics
@@ -40,7 +40,6 @@ CACHE_PATH = os.path.join(REPO_ROOT, "outputs", "gallery_cache.npz")
 # ========================================================================
 def run_baseline_cases() -> dict:
     from laserttm import (
-        depth_profile_solver,
         radial_profile_solver,
         scanning_beam_solver,
         surface_point_solver,
@@ -53,7 +52,7 @@ def run_baseline_cases() -> dict:
         with contextlib.redirect_stdout(buf):
             return fn(*args, **kwargs)
 
-    print("=== [1/5] Surface-point baseline (50 pulses) ===")
+    print("=== [1/4] Surface-point baseline (50 pulses) ===")
     cfg = {"material": "W", "Pavg": 10, "spotRadius": 100e-6,
            "f_rep": 5e6, "tau_FWHM": 500e-15, "absorbance": 0.55,
            "makePlots": False, "saveFigures": False}
@@ -61,22 +60,13 @@ def run_baseline_cases() -> dict:
     cfg["outputDir"] = os.path.join(runs_dir, "surface_point")
     sp = quiet(surface_point_solver, cfg)
 
-    print("=== [2/5] Surface-point long run (600 pulses) ===")
+    print("=== [2/4] Surface-point long run (600 pulses) ===")
     cfg2 = dict(cfg)
     cfg2["simDuration"] = 600 / cfg["f_rep"]
     cfg2["outputDir"] = os.path.join(runs_dir, "surface_point_long")
     sp_l = quiet(surface_point_solver, cfg2)
 
-    print("=== [3/5] Depth-profile baseline (100 pulses) ===")
-    cfg_d = {"material": "W", "Pavg": 40, "spotRadius": 100e-6,
-             "f_rep": 18e6, "tau_FWHM": 500e-15, "absorbance": 0.55,
-             "makePlots": False, "saveFigures": False,
-             "enableRadialProfile": False}
-    cfg_d["simDuration"] = 100 / cfg_d["f_rep"]
-    cfg_d["outputDir"] = os.path.join(runs_dir, "depth")
-    dp = quiet(depth_profile_solver, cfg_d)
-
-    print("=== [4/5] Radial-profile baseline (100 pulses) ===")
+    print("=== [3/4] Radial-profile baseline (100 pulses) ===")
     cfg_r = {"material": "W", "Pavg": 40, "spotRadius": 100e-6,
              "f_rep": 18e6, "tau_FWHM": 500e-15, "absorbance": 0.55,
              "Nr": 80, "rMax_factor": 4, "radialSolveMode": "scale",
@@ -85,7 +75,7 @@ def run_baseline_cases() -> dict:
     cfg_r["outputDir"] = os.path.join(runs_dir, "radial")
     rp = quiet(radial_profile_solver, cfg_r)
 
-    print("=== [5/5] Scanning-beam baseline (36000 pulses, several minutes) ===")
+    print("=== [4/4] Scanning-beam baseline (36000 pulses, several minutes) ===")
     params = {"material": "W", "gamma": 137.3, "Cl": 2.54e6,
               "G": 1.65e17, "kl": 174, "Pavg": 40, "spotRadius": 100e-6,
               "f_rep": 18e6, "tau_FWHM": 100e-15, "pulseProfile": "gaussian",
@@ -99,25 +89,16 @@ def run_baseline_cases() -> dict:
         "sp_time_s": np.asarray(sp["time_s"], float),
         "sp_Te_C": np.asarray(sp["Te_C"], float),
         "sp_Tl_C": np.asarray(sp["Tl_C"], float),
-        "sp_Teq_C": np.asarray(sp["TeqVals_C"], float),
-        "sp_Tresid_C": np.asarray(sp["TresidVals_C"], float),
-        "sp_nPulses": sp["nPulses"],
-        "sp_f_rep": cfg["f_rep"], "sp_Pavg": cfg["Pavg"],
+        "sp_f_rep": cfg["f_rep"],
         "spL_Teq_C": np.asarray(sp_l["TeqVals_C"], float),
         "spL_Tresid_C": np.asarray(sp_l["TresidVals_C"], float),
         "spL_nPulses": sp_l["nPulses"],
-        "dp_TePeak_C": np.asarray(dp["TePeakPerPulse_C"], float),
-        "dp_TlPeak_C": np.asarray(dp["TlPeakPerPulse_C"], float),
-        "dp_base_C": np.asarray(dp["baseTempPerPulse_C"], float),
-        "dp_invMax_K": np.asarray(dp["invMaxPerPulse_K"], float),
-        "dp_nPulses": dp["nPulses"],
         "rp_r_um": np.asarray(rp["rGrid_um"], float),
         "rp_final_C": np.asarray(rp["finalRadialProfile_C"], float),
-        "rp_spot_um": rp["spotRadius_um"], "rp_nPulses": rp["nPulses"],
+        "rp_spot_um": rp["spotRadius_um"],
         "sc_Tpeak_map": np.asarray(sc["Tpeak_map"], float),
         "sc_xGrid": np.asarray(sc["xGrid"], float),
         "sc_yGrid": np.asarray(sc["yGrid"], float),
-        "sc_nPulses": sc["nPulses"],
     }
 
 
