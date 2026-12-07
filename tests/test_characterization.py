@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+import laserttm
 from laserttm.runtools import get_solver
 
 SNAP_DIR = Path(__file__).parent / "snapshots" / "characterization"
@@ -180,6 +181,26 @@ def _first_mismatch(expected: str, actual: str) -> str | None:
                                     lineterm="", n=1)
         return "line count differs:\n" + "\n".join(list(diff)[:40])
     return None
+
+
+@pytest.fixture(autouse=True)
+def _package_exports_as_found():
+    """Leave laserttm's lazy solver exports as this test found them.
+
+    get_solver imports laserttm.inversion_quantifier as a module, and the
+    import system then rebinds the package attribute of the same name from
+    the function to the module. Without this, a later test in the same
+    process doing ``from laserttm import inversion_quantifier`` would get
+    the module.
+    """
+    before = {name: laserttm.__dict__[name] for name in laserttm._SOLVER_EXPORTS
+              if name in laserttm.__dict__}
+    yield
+    for name in laserttm._SOLVER_EXPORTS:
+        if name in before:
+            setattr(laserttm, name, before[name])
+        else:
+            laserttm.__dict__.pop(name, None)
 
 
 @pytest.mark.parametrize("solver_id, variant", CASES,
