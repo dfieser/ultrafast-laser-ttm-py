@@ -5,7 +5,7 @@ the golden fixtures were generated). Run the Python side with:
 
     python validation/benchmark.py [case ...]
 
-With no arguments, benchmarks every fixture case whose solver is ported.
+With no arguments, benchmarks every fixture case.
 The first Numba call includes JIT compilation; each case is run twice and
 the second (warm) time is reported.
 """
@@ -22,11 +22,9 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 
 from tests.conftest import load_fixture
 
-# fixture-case prefix -> ported entry point (grows as solvers land)
-PORTED = {}
 
-
-def _register():
+def _solvers() -> dict:
+    """Fixture-case prefix -> entry point."""
     from laserttm import (
         depth_profile_solver,
         inversion_quantifier,
@@ -36,31 +34,19 @@ def _register():
         surface_point_solver,
     )
 
-    PORTED["surface_point"] = surface_point_solver
-    PORTED["single_pulse"] = single_pulse_visualizer
-    PORTED["depth_profile"] = depth_profile_solver
-    PORTED["radial_profile"] = radial_profile_solver
-    PORTED["inversion"] = inversion_quantifier
-
     def _scanning(cfg):
         params = {k: v for k, v in cfg.items()
                   if k not in ("makePlots", "saveFigures", "outputDir")}
         return scanning_beam_solver(params, cfg.get("outputDir"), save_plots=False)
 
-    PORTED["scanning"] = _scanning
+    return {"surface_point": surface_point_solver, "single_pulse": single_pulse_visualizer,
+            "depth_profile": depth_profile_solver, "radial_profile": radial_profile_solver,
+            "inversion": inversion_quantifier, "scanning": _scanning}
 
 
-def bench_case(case: str, matlab_s: float) -> None:
+def bench_case(case: str, matlab_s: float, solvers: dict) -> None:
     fx = load_fixture(case)
-    solver = None
-    for prefix, fn in PORTED.items():
-        if case.startswith(prefix):
-            solver = fn
-            break
-    if solver is None:
-        print(f"  {case:28s}  (solver not ported yet, skipping)")
-        return
-
+    solver = next(fn for prefix, fn in solvers.items() if case.startswith(prefix))
     cfg = dict(fx["cfg"])
     cfg["makePlots"] = False
     cfg["saveFigures"] = False
@@ -82,7 +68,7 @@ def bench_case(case: str, matlab_s: float) -> None:
 
 
 def main() -> None:
-    _register()
+    solvers = _solvers()
     with open(os.path.join(HERE, "fixtures", "manifest.json")) as f:
         manifest = json.load(f)
     wanted = set(sys.argv[1:])
@@ -92,7 +78,7 @@ def main() -> None:
             continue
         if wanted and entry["name"] not in wanted:
             continue
-        bench_case(entry["name"], entry["wallTime_s"])
+        bench_case(entry["name"], entry["wallTime_s"], solvers)
 
 
 if __name__ == "__main__":
