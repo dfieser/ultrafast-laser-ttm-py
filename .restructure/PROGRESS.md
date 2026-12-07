@@ -9,7 +9,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
 
 ## Phase 4: migrate
 
-- [ ] 1. **Characterization tests.** `tests/test_characterization.py` + `tests/snapshots/`. For each of the six
+- [x] 1. **Characterization tests.** `tests/test_characterization.py` + `tests/snapshots/`. For each of the six
       solvers, three small runs: a mild one with history and report, one with `storeHistory=False`
       (or `writeReport=False` where there is no history switch), and a hot one above melting and the
       ablation threshold at 1 MHz, which also raises `Ndiff`. Pins stdout, the report text (XY table
@@ -18,7 +18,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       printed digit plus 1e-6 relative, so CI on another OS does not flake. Timestamps, wall times and
       the temp path are masked. `LASERTTM_UPDATE_SNAPSHOTS=1` rewrites the snapshots.
       Commit: `test: characterize every solver's output before restructure`.
-- [ ] 2. **Dependency rules as a test.** `tests/test_architecture.py`: rules 1, 3, 4, 5, 6 of ARCHITECTURE.md,
+- [x] 2. **Dependency rules as a test.** `tests/test_architecture.py`: rules 1, 3, 4, 5, 6 of ARCHITECTURE.md,
       parsed with `ast`, plus `__init__._SOLVER_EXPORTS` and `__all__` against `runtools._REGISTRY`.
       The code already satisfies every rule, so the test enforces from the start instead of warning.
       Transformation: Add Fitness Test.

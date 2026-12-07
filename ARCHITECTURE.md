@@ -27,8 +27,9 @@ import paths that users and tests rely on, for no gain.
 6. Layer 5 reaches a solver only through `runtools.get_solver` or the lazy `__getattr__` in
    `__init__`, so `list`, `describe` and `validate` never load numba.
 
-`tests/test_architecture.py` enforces rules 1, 3, 4, 5 and 6 by parsing imports with `ast`, so a
-wrong-way import fails the suite. Rule 2 is enforced by the existing subprocess test in `test_schema.py`.
+`tests/test_architecture.py` enforces all six by parsing imports with `ast`, so a wrong-way import
+fails the suite; it also requires every module to have a layer and pins the three solver tables
+together. The subprocess test in `test_schema.py` checks rule 2 at run time as well.
 
 ## Where new code goes
 
