@@ -62,6 +62,25 @@ def report_switches(cfg: dict) -> tuple[bool, bool]:
             bool(get_cfg_field(cfg, "reportHistory", True)))
 
 
+def plot_switches(cfg: dict, defaults: dict,
+                  store_history: bool = True) -> tuple:
+    """``(makePlots, saveFigures)`` as the solver applies them.
+
+    saveFigures implies makePlots. A run that keeps no time history has
+    nothing to draw, so it turns both off and says so on the console.
+    The values come back as the config gave them, not coerced to bool.
+    """
+    make_plots = get_cfg_field(cfg, "makePlots", defaults["makePlots"])
+    save_figures = get_cfg_field(cfg, "saveFigures", defaults["saveFigures"])
+    if save_figures:
+        make_plots = True
+    if not store_history and make_plots:
+        print("  storeHistory=False: time-history figures disabled.")
+        make_plots = False
+        save_figures = False
+    return make_plots, save_figures
+
+
 def resolve_output_dir(cfg: dict) -> str:
     """``outputDir`` from the config, defaulting to ``./outputs``, created."""
     default_out = os.path.join(os.getcwd(), "outputs")

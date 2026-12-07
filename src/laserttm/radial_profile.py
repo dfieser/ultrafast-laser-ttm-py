@@ -48,6 +48,7 @@ from .reporting import (
     case_tag,
     console,
     filename_slug,
+    plot_switches,
     report_file,
     report_switches,
     resolve_output_dir,
@@ -396,20 +397,12 @@ def _radial_profile(cfg: dict) -> dict:
     # one place they can change. See schema.describe_solver('radial_profile').
     d = schema_defaults("radial_profile")
 
-    make_plots = get_cfg_field(cfg, "makePlots", d["makePlots"])
-    save_figures = get_cfg_field(cfg, "saveFigures", d["saveFigures"])
-    if save_figures:
-        make_plots = True
-
     # storeHistory=False drops the per-pulse time histories (kept only for
     # the timeline plots), bounding memory for very long runs: ~100k pulses
     # would otherwise accumulate gigabytes of RK4/coast samples. All physics,
     # per-pulse scalars, and radial profiles are unaffected.
     store_history = bool(get_cfg_field(cfg, "storeHistory", d["storeHistory"]))
-    if not store_history and make_plots:
-        print("  storeHistory=False: time-history figures disabled.")
-        make_plots = False
-        save_figures = False
+    make_plots, save_figures = plot_switches(cfg, d, store_history)
 
     print("=== Radial Surface TTM Pulsed Laser Calculator ===")
 

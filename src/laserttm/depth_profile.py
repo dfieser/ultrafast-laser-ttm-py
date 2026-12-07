@@ -54,6 +54,7 @@ from .reporting import (
     case_tag,
     console,
     filename_slug,
+    plot_switches,
     report_file,
     report_switches,
     resolve_output_dir,
@@ -147,20 +148,12 @@ def _depth_profile(cfg: dict) -> dict:
     # one place they can change. See schema.describe_solver('depth_profile').
     d = schema_defaults("depth_profile")
 
-    make_plots = get_cfg_field(cfg, "makePlots", d["makePlots"])
-    save_figures = get_cfg_field(cfg, "saveFigures", d["saveFigures"])
-    if save_figures:
-        make_plots = True
-
     # storeHistory=False drops the per-sample surface time series, which
     # grows without bound and feeds only the timeline figures and the
     # report's XY table. Per-pulse metrics and every summary number are
     # unchanged, tracked incrementally instead.
     store_history = bool(get_cfg_field(cfg, "storeHistory", d["storeHistory"]))
-    if not store_history and make_plots:
-        print("  storeHistory=False: time-history figures disabled.")
-        make_plots = False
-        save_figures = False
+    make_plots, save_figures = plot_switches(cfg, d, store_history)
 
     print("=== 1D Two-Temperature Model Pulsed Laser Calculator ===")
 

@@ -21,6 +21,7 @@ from .reporting import (
     case_tag,
     console,
     filename_slug,
+    plot_switches,
     report_file,
     report_switches,
     resolve_output_dir,
@@ -45,10 +46,7 @@ def _resolve_out_path(cfg, f_rep, tau_fwhm, pavg, spot_radius, n_pulses):
 def _inversion_quantifier(cfg: dict) -> dict:
 
     d = schema_defaults("inversion_quantifier")
-    make_plots = get_cfg_field(cfg, "makePlots", d["makePlots"])
-    save_figures = get_cfg_field(cfg, "saveFigures", d["saveFigures"])
-    if save_figures:
-        make_plots = True
+    make_plots, save_figures = plot_switches(cfg, d)
 
     print("=== Temperature Inversion Quantifier ===")
 

@@ -38,7 +38,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
 - [x] 9. **`physics.coast_steps_diagnostics(n_from, n_to, substeps)`**, a list (empty when not raised). The `coast_steps_raised` notice from
       `surface_point.py`, `depth_profile.py`, `radial_profile.py` (the radial wording says "depth
       substeps"). Transformation: Extract Function.
-- [ ] 10. **`reporting.plot_switches(cfg, d, store_history=True)`.** The `makePlots`/`saveFigures` resolution
+- [x] 10. **`reporting.plot_switches(cfg, d, store_history=True)`.** The `makePlots`/`saveFigures` resolution
       and the "storeHistory=False: time-history figures disabled." notice from `surface_point.py`,
       `depth_profile.py`, `radial_profile.py`, `single_pulse.py`, `inversion_quantifier.py`.
       `scanning_beam` resolves plots differently and keeps its own. Transformation: Extract Function.

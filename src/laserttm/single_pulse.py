@@ -37,6 +37,7 @@ from .reporting import (
     case_tag,
     console,
     filename_slug,
+    plot_switches,
     report_file,
     report_switches,
     resolve_output_dir,
@@ -56,10 +57,7 @@ def _single_pulse(cfg: dict) -> dict:
     # one place they can change. See schema.describe_solver('single_pulse').
     d = schema_defaults("single_pulse")
 
-    make_plots = get_cfg_field(cfg, "makePlots", d["makePlots"])
-    save_figures = get_cfg_field(cfg, "saveFigures", d["saveFigures"])
-    if save_figures:
-        make_plots = True
+    make_plots, save_figures = plot_switches(cfg, d)
 
     print("=== 1D Two-Temperature Model — Single Pulse Visualizer ===")
 
