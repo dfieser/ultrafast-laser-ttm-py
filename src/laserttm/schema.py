@@ -1738,7 +1738,7 @@ def json_schema(solver_id: str) -> dict[str, Any]:
     props: dict[str, Any] = {}
     for name, spec in sch.params.items():
         prop: dict[str, Any] = {"description": spec.summary}
-        if spec.kind in _JSON_KINDS and spec.kind != "any":
+        if spec.kind in _JSON_KINDS:
             prop["type"] = _JSON_KINDS[spec.kind]
         if spec.choices:
             prop["enum"] = list(spec.choices)
