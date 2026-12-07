@@ -4,9 +4,11 @@ Python port of the Ultrafast Laser TTM Toolbox (MATLAB reference
 implementation for doi:10.1007/s11665-026-14738-6).
 """
 
+import sys as _sys
 from importlib import import_module
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _pkg_version
+from types import ModuleType as _ModuleType
 
 # Solver entry points, resolved lazily (PEP 562): the solver modules import
 # numba and scipy, which costs about a second per process. `laserttm list`,
@@ -87,3 +89,20 @@ def __getattr__(name: str):
 
 def __dir__() -> list[str]:
     return sorted(set(globals()) | set(_SOLVER_EXPORTS) | set(_SCHEMA_EXPORTS))
+
+
+class _Package(_ModuleType):
+    """The export ``inversion_quantifier`` shares its name with the submodule
+    that defines it. Importing the submodule (``runtools.get_solver`` does)
+    makes the import system bind the module on the package, shadowing the
+    function; bind the function instead, so the export never depends on
+    import order. The module stays reachable through ``sys.modules`` and
+    ``from laserttm.inversion_quantifier import ...``."""
+
+    def __setattr__(self, name, value):
+        if name in _SOLVER_EXPORTS and isinstance(value, _ModuleType):
+            value = getattr(value, name)
+        super().__setattr__(name, value)
+
+
+_sys.modules[__name__].__class__ = _Package

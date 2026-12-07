@@ -135,6 +135,34 @@ def test_surface_point_saves_figure_with_or_without_report(tmp_path,
         assert not any(p.suffix == ".txt" for p in tmp_path.iterdir())
 
 
+# --- the inversion_quantifier export does not depend on import order -------
+
+def test_inversion_quantifier_export_survives_submodule_import():
+    # A fresh interpreter: inside the suite the import order is whatever the
+    # earlier tests left behind.
+    import subprocess
+    import sys
+
+    import laserttm
+
+    code = (
+        "import types\n"
+        "from laserttm import runtools\n"
+        "runtools.get_solver('inversion_quantifier')\n"
+        "import laserttm\n"
+        "from laserttm import inversion_quantifier\n"
+        "assert isinstance(inversion_quantifier, types.FunctionType)\n"
+        "assert laserttm.inversion_quantifier is inversion_quantifier\n"
+        "from laserttm.inversion_quantifier import inversion_quantifier as f\n"
+        "assert f is inversion_quantifier\n"
+    )
+    src = os.path.dirname(os.path.dirname(laserttm.__file__))
+    env = {**os.environ, "PYTHONPATH": src}
+    proc = subprocess.run([sys.executable, "-c", code], env=env, check=False,
+                          capture_output=True, text=True, timeout=300)
+    assert proc.returncode == 0, proc.stderr
+
+
 # --- MCP runs survive a server restart -------------------------------------
 
 def test_mcp_run_is_reachable_after_restart(tmp_path, monkeypatch):
