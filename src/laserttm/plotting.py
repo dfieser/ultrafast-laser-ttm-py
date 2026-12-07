@@ -7,6 +7,8 @@ write a PNG, mirroring the MATLAB ``saveFigures`` behavior.
 
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 from .config import safe_tag
@@ -30,7 +32,7 @@ def _save_fig(fig, save_dir, name, case_tag=""):
     """Save a figure as [caseTag_]name.png, the way the MATLAB solvers do."""
     if save_dir is not None:
         tag = f"{safe_tag(case_tag)}_{name}" if case_tag else name
-        fig.savefig(f"{save_dir}/{tag}.png", dpi=150)
+        fig.savefig(os.path.join(save_dir, f"{tag}.png"), dpi=150)
 
 
 def _panel(fig, x, y, lines, fontsize, pad):
@@ -661,7 +663,7 @@ def plot_scanning_beam(*, x_grid, y_grid, tpeak_map, peak_t_history, iy_center,
     ax1.set_title(f"Peak Temperature — {mat}  (v={v_scan:.3g} m/s, "
                   f"P={pavg:.3g}W, f={frep_v:.4g} {frep_u})", fontsize=13)
     fig1.tight_layout()
-    fig1.savefig(f"{output_dir}/{base_name}_heatmap.png", dpi=150)
+    fig1.savefig(os.path.join(output_dir, f"{base_name}_heatmap.png"), dpi=150)
     plt.close(fig1)
 
     # --- Plot 2: peak centre-line profile -----------------------------------
@@ -678,7 +680,7 @@ def plot_scanning_beam(*, x_grid, y_grid, tpeak_map, peak_t_history, iy_center,
     ax2.set_title(f"Peak Temperature Along Center — {mat}", fontsize=13)
     ax2.grid(True)
     fig2.tight_layout()
-    fig2.savefig(f"{output_dir}/{base_name}_centerline.png", dpi=150)
+    fig2.savefig(os.path.join(output_dir, f"{base_name}_centerline.png"), dpi=150)
     plt.close(fig2)
 
     # --- Plot 3: peak cross-sections ----------------------------------------
@@ -703,7 +705,7 @@ def plot_scanning_beam(*, x_grid, y_grid, tpeak_map, peak_t_history, iy_center,
     ax3.legend(loc="best", fontsize=9)
     ax3.grid(True)
     fig3.tight_layout()
-    fig3.savefig(f"{output_dir}/{base_name}_crosssections.png", dpi=150)
+    fig3.savefig(os.path.join(output_dir, f"{base_name}_crosssections.png"), dpi=150)
     plt.close(fig3)
 
     # --- Plot 4: peak temperature vs laser position -------------------------
@@ -716,7 +718,7 @@ def plot_scanning_beam(*, x_grid, y_grid, tpeak_map, peak_t_history, iy_center,
     ax4.set_title("Peak Temperature vs Laser Position", fontsize=13)
     ax4.grid(True)
     fig4.tight_layout()
-    fig4.savefig(f"{output_dir}/{base_name}_peakVsPos.png", dpi=150)
+    fig4.savefig(os.path.join(output_dir, f"{base_name}_peakVsPos.png"), dpi=150)
     plt.close(fig4)
 
 
