@@ -13,7 +13,8 @@ Thanks for your interest in improving this repository.
 ## Before opening a larger change
 
 - prefer starting from the canonical examples in `examples/`
-- keep reusable solver logic in `src/laserttm/`
+- keep reusable solver logic in `src/laserttm/`, in the layer
+  [ARCHITECTURE.md](ARCHITECTURE.md) assigns it
 - keep generated outputs out of version control
 - preserve the shared result-contract fields where practical
 - solver behavior is pinned by the MATLAB golden fixtures in

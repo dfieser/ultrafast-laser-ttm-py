@@ -43,6 +43,9 @@ together. The subprocess test in `test_schema.py` checks rule 2 at run time as w
 - A new solver: a module in layer 4, a `SolverSchema` in `schema.py`, a row in `runtools._REGISTRY`,
   an entry in `__init__._SOLVER_EXPORTS` and `__all__`. A test pins the three tables together.
 - A new front end: layer 5, built on `runtools` and `schema`.
+- A deliberate change to console output, report text or results: regenerate the snapshots in
+  `tests/snapshots/characterization/` with `LASERTTM_UPDATE_SNAPSHOTS=1` and review their diff
+  like code. `tests/test_characterization.py` fails on any change nobody meant.
 
 ## One source of truth
 
@@ -55,6 +58,8 @@ together. The subprocess test in `test_schema.py` checks rule 2 at run time as w
 | Material numbers | `materials.MATERIALS` |
 | Inversion threshold | `physics.INV_THRESHOLD_K` |
 | Report filename stem, header, XY table | `reporting` |
+| Results envelope, plot switches | `reporting.results_envelope`, `reporting.plot_switches` |
+| Coast-step notice, NumPy `trapezoid` shim | `physics.coast_steps_diagnostics`, `physics.trapezoid` |
 | Version | the `VERSION` file |
 
 ## How errors flow
@@ -67,19 +72,3 @@ together. The subprocess test in `test_schema.py` checks rule 2 at run time as w
   `diagnostics`; warning-level ones also go to `warnings` and `warnings.warn`. Never an exception.
 - **Deliberate broad catches, two only:** the progress window (a UI failure must not kill a run) and the
   MCP worker, which writes the traceback to disk and re-raises.
-
-## Module map, current to target
-
-Every module keeps its name and import path. What changes:
-
-| Module | Change |
-| --- | --- |
-| `reporting` | Gains the shared run tail: `results_envelope`, `plot_switches`. |
-| `physics` | Gains `peak_fluence` and `coast_steps_diagnostics`. Its `trapezoid` becomes the only NumPy shim. |
-| `config` | Exports `is_empty`, the test `get_cfg_field` applies; `schema._is_empty` goes. |
-| `schema` | `_matlab_round`, `_derived`'s fluence and `_coast_fourier`'s substep count call `physics` lazily instead of re-deriving. |
-| five solvers | Use the shared tail and shim; lose their copies. The pulse loops do not change. |
-| `inversion_quantifier` | Uses `plot_switches` and `physics.INV_THRESHOLD_K`; keeps its own envelope, built from the depth results with fallbacks. |
-| `tests/test_architecture.py` | New: the dependency rules above. |
-| `tests/test_characterization.py` | New: console output, report text and results keys of every solver, pinned before any move. |
-| everything else | Unchanged. |

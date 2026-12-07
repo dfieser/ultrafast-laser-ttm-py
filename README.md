@@ -267,6 +267,7 @@ ultrafast-laser-ttm-py/
 
 ## Documentation
 
+- [ARCHITECTURE.md](ARCHITECTURE.md): the package layers, which module owns what, and the import rules the tests enforce
 - [examples/README.md](examples/README.md): example selection and editing pattern
 - [validation/README.md](validation/README.md): how the fixture validation works
 - [MATLAB reference repository](https://github.com/dfieser/ultrafast-laser-ttm-toolbox) and its [wiki](https://github.com/dfieser/ultrafast-laser-ttm-toolbox/wiki): model background and solver-by-solver reference
