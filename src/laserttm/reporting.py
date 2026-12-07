@@ -38,24 +38,10 @@ def console(cfg: dict):
     return contextlib.redirect_stdout(io.StringIO())
 
 
-class _NullReport:
-    """Swallows a report that writeReport turned off."""
-
-    def write(self, _text) -> None:
-        pass
-
-    def writelines(self, _lines) -> None:
-        pass
-
-
-@contextlib.contextmanager
 def report_file(path: str | None):
-    """Open the text report for writing, or a sink when ``path`` is None."""
-    if path is None:
-        yield _NullReport()
-        return
-    with open(path, "w", encoding="utf-8") as fid:
-        yield fid
+    """Open the text report for writing, or the null device when ``path``
+    is None, which is how writeReport=False swallows it."""
+    return open(os.devnull if path is None else path, "w", encoding="utf-8")
 
 
 def report_switches(cfg: dict) -> tuple[bool, bool]:
