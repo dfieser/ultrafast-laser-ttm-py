@@ -97,8 +97,7 @@ class ParamSpec:
         return out
 
 
-def _p(name: str, kind: str, summary: str, **kw: Any) -> ParamSpec:
-    return ParamSpec(name=name, kind=kind, summary=summary, **kw)
+_p = ParamSpec
 
 
 # ===========================  Parameter catalog  ===========================
