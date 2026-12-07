@@ -25,6 +25,7 @@ from .kernels import profile_code, rk4_single_pulse_response, scanning_chunk
 from .materials import k_model_name, resolve_material
 from .physics import (
     deposit_shape_weight,
+    depth_deposit_shape,
     derive_laser,
     equilibrate,
     melt_pulse,
@@ -150,12 +151,7 @@ def _scanning_beam(params: dict, output_dir: str | None,
     inv2w2 = 2.0 / spot_radius**2
 
     depth_is_exp = depth_profile == "exponential"
-    if depth_is_exp:
-        exp_decay_z = np.exp(-z_grid / leff)
-        box_mask_z = np.zeros(nz, dtype=np.bool_)
-    else:
-        exp_decay_z = np.zeros(nz)
-        box_mask_z = z_grid <= leff
+    exp_decay_z, box_mask_z = depth_deposit_shape(z_grid, leff)
     legacy_deposit = bool(get_cfg_field(params, "legacyDeposit",
                                         _DEFAULTS["legacyDeposit"]))
     w_shape = deposit_shape_weight(z_grid, leff, depth_is_exp)
