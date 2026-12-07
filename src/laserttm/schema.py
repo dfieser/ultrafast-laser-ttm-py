@@ -34,6 +34,8 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+from .config import is_empty
+
 __all__ = [
     "PARAMS",
     "RESULTS",
@@ -1257,11 +1259,6 @@ def effective_config(solver_id: str, cfg: dict | None = None) -> dict[str, Any]:
     return _effective(solver_schema(solver_id), cfg)
 
 
-def _is_empty(value: Any) -> bool:
-    return value is None or (isinstance(value, (str, list, tuple, dict))
-                             and len(value) == 0)
-
-
 def _effective(sch: SolverSchema, cfg: dict | None) -> dict[str, Any]:
     """Defaults overlaid with the config, honoring MATLAB empty semantics.
 
@@ -1271,11 +1268,11 @@ def _effective(sch: SolverSchema, cfg: dict | None) -> dict[str, Any]:
     merged = sch.defaults()
     given: set[str] = set()
     for key, value in (cfg or {}).items():
-        if _is_empty(value):
+        if is_empty(value):
             continue
         merged[key] = value
         given.add(key)
-    if ("nPulses" in merged and not _is_empty(merged.get("nPulses"))
+    if ("nPulses" in merged and not is_empty(merged.get("nPulses"))
             and "simDuration" in merged and "simDuration" not in given):
         try:
             merged["simDuration"] = (float(merged["nPulses"])
@@ -1303,7 +1300,7 @@ def _pulse_count(sch: SolverSchema, merged: dict[str, Any]) -> int:
         v_scan = float(merged.get("v_scan") or 1.0)
         return _matlab_round(
             float(merged["scanLength"]) / v_scan * float(merged["f_rep"]))
-    if not _is_empty(merged.get("nPulses")):
+    if not is_empty(merged.get("nPulses")):
         return int(merged["nPulses"])
     return _matlab_round(float(merged["simDuration"]) * float(merged["f_rep"]))
 
@@ -1380,7 +1377,7 @@ def _material_record(merged: dict[str, Any]):
 def _ablation_threshold(merged: dict[str, Any]) -> float | None:
     """Threshold fluence [J/m^2] the validity checks compare against."""
     override = merged.get("ablationThreshold")
-    if not _is_empty(override):
+    if not is_empty(override):
         return float(override)
     mat = _material_record(merged)
     return None if mat is None else mat.f_ablation
@@ -1557,7 +1554,7 @@ def _physics_warnings(sch: SolverSchema, resolved: dict[str, Any],
         })
 
     if (sch.id not in ("single_pulse", "scanning_beam")
-            and _is_empty(resolved.get("nPulses"))):
+            and is_empty(resolved.get("nPulses"))):
         periods = float(resolved["simDuration"]) * float(resolved["f_rep"])
         n = _matlab_round(periods)
         if n >= 1 and abs(periods - n) > 1e-6 * max(1.0, n):
@@ -1624,7 +1621,7 @@ def validate_config(solver_id: str, cfg: dict | None = None) -> dict[str, Any]:
             })
             continue
 
-        if _is_empty(value):
+        if is_empty(value):
             continue  # MATLAB empty semantics: falls back to the default
 
         if spec.kind == "enum" and spec.choices:

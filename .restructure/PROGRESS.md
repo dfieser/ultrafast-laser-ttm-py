@@ -28,7 +28,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       `physics.trapezoid` and drop their copies. Transformation: Consolidate Duplicate.
 - [x] 5. **Inline the `_INV_THRESHOLD_K` aliases** in `depth_profile.py` and `inversion_quantifier.py`;
       use `physics.INV_THRESHOLD_K`. Transformation: Inline Alias.
-- [ ] 6. **`config.is_empty`.** Extract the empty test from `get_cfg_field`; `schema.py` uses it and drops
+- [x] 6. **`config.is_empty`.** Extract the empty test from `get_cfg_field`; `schema.py` uses it and drops
       `_is_empty`. Transformation: Extract Function, Consolidate Duplicate.
 - [ ] 7. **`physics.peak_fluence(pulse_energy, spot_radius)`.** Extract `2 Ep / (pi w^2)` from `derive_laser`;
       `schema._derived` calls it (imported inside the function). Transformation: Extract Function.
@@ -70,3 +70,8 @@ No dead code was proven unused, and no import path moves, so there are no re-exp
 - Not in scope, owner decisions: `assert nz >= 3` to `ValueError` (changes the exception type); the
   `surface_point` crash with `saveFigures=True, writeReport=False` (a bug fix, separate commit);
   splitting the solver functions into phases (revisit after step 11).
+- Found during step 6, pre-existing: after anything imports the submodule `laserttm.inversion_quantifier`
+  (`runtools.get_solver` does), `from laserttm import inversion_quantifier` returns the module, not the
+  function, because the package attribute and the submodule share a name. The suite passed only by test
+  order; commit 0222ff8 makes the characterization test restore the attribute. Fixing the package is a
+  behavior change for the owner to decide.
