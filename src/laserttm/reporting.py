@@ -1,11 +1,12 @@
-"""Report-file conventions shared by every solver.
+"""Output conventions shared by every solver.
 
 Each solver writes one human-readable text report. The pieces that are
 the same convention in all of them live here: resolving the output
 directory, the filename slug the tests assert basenames against, the
 ``caseTag`` prefix, the banner header with its wall-clock line, and the
 three-column XY time-series table. The body of each report is genuinely
-solver-specific and stays with its solver.
+solver-specific and stays with its solver. The console and plot switches
+and the keys every results dict opens with live here too.
 
 Every helper reproduces byte-for-byte the text the inline copies wrote,
 because report files are user-visible output that people diff and parse.
@@ -17,6 +18,7 @@ import os
 from datetime import datetime
 
 from .config import get_cfg_field, safe_tag
+from .physics import diagnostic_messages
 from .units import smart_freq, smart_length, smart_time
 
 _RULE = "=" * 60 + "\n"
@@ -115,6 +117,35 @@ def apply_case_tag(cfg: dict, filename: str) -> str:
     if tag:
         return f"{tag}__{filename}"
     return filename
+
+
+def results_envelope(solver: str, solver_id: str, *, cfg: dict, material,
+                     resolved: dict, mat, k_model: str, diagnostics: list,
+                     melt_p: int, laser) -> dict:
+    """The keys every solver's results open with, in contract order.
+
+    schema.RESULT_ENVELOPE documents them. The solver spreads this dict
+    first and adds its own keys after it. ``mat`` is the resolved
+    materials.Material, ``k_model`` the conductivity model the solver
+    actually ran, and ``laser`` its physics.DerivedLaser.
+    """
+    return {
+        "solver": solver,
+        "solverId": solver_id,
+        "contractVersion": "v1",
+        "material": material,
+        "caseTag": case_tag(cfg),
+        "resolvedConfig": resolved,
+        "materialProps": mat.props(k_model),
+        "warnings": diagnostic_messages(diagnostics),
+        "diagnostics": diagnostics,
+        "Tmelt_C": mat.t_melt_c,
+        "meltDetected": melt_p > 0,
+        "meltPulse": melt_p,
+        "pulseEnergy_J": laser.pulse_energy,
+        "peakFluence_J_m2": laser.peak_fluence,
+        "absorbedFluence_J_m2": laser.absorbed_fluence,
+    }
 
 
 def write_header(fid, title: str, *extra_lines: str) -> None:

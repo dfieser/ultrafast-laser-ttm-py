@@ -26,7 +26,6 @@ from .materials import k_model_name, resolve_material
 from .physics import (
     deposit_shape_weight,
     derive_laser,
-    diagnostic_messages,
     equilibrate,
     melt_pulse,
     validity_diagnostics,
@@ -34,11 +33,11 @@ from .physics import (
 from .progress import ProgressReporter
 from .reporting import (
     apply_case_tag,
-    case_tag,
     console,
     filename_slug,
     report_file,
     report_switches,
+    results_envelope,
     write_header,
 )
 from .schema import defaults as schema_defaults
@@ -233,21 +232,11 @@ def _scanning_beam(params: dict, output_dir: str | None,
         ablation_threshold=get_cfg_field(params, "ablationThreshold",
                                          mat.f_ablation))
     results = {
-        "solver": "ScanningBeam",
-        "solverId": "scanning_beam",
-        "contractVersion": "v1",
-        "material": params["material"],
-        "caseTag": case_tag(params),
-        "resolvedConfig": effective_config("scanning_beam", user_params),
-        "materialProps": mat.props(k_model_name(mat, constant_only=True)),
-        "warnings": diagnostic_messages(run_diags),
-        "diagnostics": run_diags,
-        "Tmelt_C": mat.t_melt_c,
-        "meltDetected": melt_p > 0,
-        "meltPulse": melt_p,
-        "pulseEnergy_J": ep,
-        "peakFluence_J_m2": f_peak,
-        "absorbedFluence_J_m2": dl.absorbed_fluence,
+        **results_envelope(
+            "ScanningBeam", "scanning_beam", cfg=params, material=params["material"],
+            resolved=effective_config("scanning_beam", user_params), mat=mat,
+            k_model=k_model_name(mat, constant_only=True),
+            diagnostics=run_diags, melt_p=melt_p, laser=dl),
         "Tpeak_map": tpeak_map,
         "Tsurf": tsurf,
         "peakT_history": peak_t_history,

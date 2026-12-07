@@ -25,7 +25,6 @@ from .materials import k_model_name, k_table, resolve_material
 from .physics import (
     INV_THRESHOLD_K,
     derive_laser,
-    diagnostic_messages,
     energy_mismatch_pct,
     melt_pulse,
     trapezoid,
@@ -41,6 +40,7 @@ from .reporting import (
     report_file,
     report_switches,
     resolve_output_dir,
+    results_envelope,
     write_header,
     write_xy_table,
 )
@@ -420,23 +420,13 @@ def _single_pulse(cfg: dict) -> dict:
     print("Done.")
 
     return {
-        "solver": "SinglePulse",
-        "solverId": "single_pulse",
-        "contractVersion": "v1",
-        "material": material,
-        "caseTag": case_tag(cfg),
-        "resolvedConfig": effective_config("single_pulse", cfg),
         # constant_only mirrors the k_table call above: this solver runs
         # the flat table even for tungsten, and the record must say so.
-        "materialProps": mat.props(k_model_name(mat, constant_only=True)),
-        "warnings": diagnostic_messages(run_diags),
-        "diagnostics": run_diags,
-        "Tmelt_C": mat.t_melt_c,
-        "meltDetected": melt_p > 0,
-        "meltPulse": melt_p,
-        "pulseEnergy_J": ep,
-        "peakFluence_J_m2": f_peak,
-        "absorbedFluence_J_m2": eabs_areal,
+        **results_envelope(
+            "SinglePulse", "single_pulse", cfg=cfg, material=material,
+            resolved=effective_config("single_pulse", cfg), mat=mat,
+            k_model=k_model_name(mat, constant_only=True),
+            diagnostics=run_diags, melt_p=melt_p, laser=dl),
         "nPulses": n_pulses,
         "peakTe_C": te_peak_all - 273.15,
         "peakTl_C": tl_peak_all - 273.15,

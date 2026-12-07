@@ -38,7 +38,6 @@ from .physics import (
     coast_substeps,
     derive_laser,
     diagnostic,
-    diagnostic_messages,
     energy_mismatch_pct,
     equilibrium_temperature,
     melt_pulse,
@@ -58,6 +57,7 @@ from .reporting import (
     report_file,
     report_switches,
     resolve_output_dir,
+    results_envelope,
     write_header,
     write_xy_table,
 )
@@ -786,21 +786,11 @@ def _depth_profile(cfg: dict) -> dict:
     print("Done.")
 
     return {
-        "solver": "1D",
-        "solverId": "depth_profile",
-        "contractVersion": "v1",
-        "material": material,
-        "caseTag": case_tag(cfg),
-        "resolvedConfig": resolved,
-        "materialProps": mat.props(k_model_name(mat)),
-        "warnings": diagnostic_messages(run_diags),
-        "diagnostics": run_diags,
-        "Tmelt_C": mat.t_melt_c,
-        "meltDetected": melt_p > 0,
-        "meltPulse": melt_p,
-        "pulseEnergy_J": ep,
-        "peakFluence_J_m2": f_peak,
-        "absorbedFluence_J_m2": eabs_areal,
+        **results_envelope(
+            "1D", "depth_profile", cfg=cfg, material=material,
+            resolved=resolved, mat=mat,
+            k_model=k_model_name(mat),
+            diagnostics=run_diags, melt_p=melt_p, laser=dl),
         "NdiffUsed": n_diff,
         "nPulses": n_pulses,
         "peakPulse": peak_pulse,

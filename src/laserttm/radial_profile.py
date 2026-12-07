@@ -37,7 +37,6 @@ from .physics import (
     deposit_shape_weight,
     depth_deposit_shape,
     derive_laser,
-    diagnostic_messages,
     equilibrate,
     melt_pulse,
     validity_diagnostics,
@@ -45,13 +44,13 @@ from .physics import (
 from .progress import ProgressReporter
 from .reporting import (
     apply_case_tag,
-    case_tag,
     console,
     filename_slug,
     plot_switches,
     report_file,
     report_switches,
     resolve_output_dir,
+    results_envelope,
     write_header,
 )
 from .schema import defaults as schema_defaults
@@ -701,21 +700,11 @@ def _radial_profile(cfg: dict) -> dict:
         print("Done.")
 
     return {
-        "solver": "Radial",
-        "solverId": "radial_profile",
-        "contractVersion": "v1",
-        "material": material,
-        "caseTag": case_tag(cfg),
-        "resolvedConfig": resolved,
-        "materialProps": mat.props(k_model_name(mat)),
-        "warnings": diagnostic_messages(run_diags),
-        "diagnostics": run_diags,
-        "Tmelt_C": mat.t_melt_c,
-        "meltDetected": melt_p > 0,
-        "meltPulse": melt_p,
-        "pulseEnergy_J": ep,
-        "peakFluence_J_m2": f_peak,
-        "absorbedFluence_J_m2": eabs_areal,
+        **results_envelope(
+            "Radial", "radial_profile", cfg=cfg, material=material,
+            resolved=resolved, mat=mat,
+            k_model=k_model_name(mat),
+            diagnostics=run_diags, melt_p=melt_p, laser=dl),
         "NdiffUsed": n_diff,
         "mode": radial_solve_mode,
         "nPulses": n_pulses,

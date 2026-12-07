@@ -42,7 +42,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
       and the "storeHistory=False: time-history figures disabled." notice from `surface_point.py`,
       `depth_profile.py`, `radial_profile.py`, `single_pulse.py`, `inversion_quantifier.py`.
       `scanning_beam` resolves plots differently and keeps its own. Transformation: Extract Function.
-- [ ] 11. **`reporting.results_envelope(...)`.** The 15 keys every solver opens its results with
+- [x] 11. **`reporting.results_envelope(...)`.** The 15 keys every solver opens its results with
       (`solver` ... `absorbedFluence_J_m2`), from `surface_point.py`, `depth_profile.py`,
       `radial_profile.py`, `single_pulse.py`, `scanning_beam.py`. Key order unchanged; the solver
       spreads it first. `inversion_quantifier` takes these values from the depth results with
