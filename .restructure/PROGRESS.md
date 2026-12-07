@@ -62,7 +62,7 @@ No dead code was proven unused, and no import path moves, so there are no re-exp
 
 ## Phase 6: verify and report
 
-- [ ] 14. Re-measure against `metrics-start.json`, re-read the full diff against `main`, write `LOG.md`,
+- [x] 14. Re-measure against `metrics-start.json`, re-read the full diff against `main`, write `LOG.md`,
       report. Leave the branch unpushed for review.
 
 ## Notes
