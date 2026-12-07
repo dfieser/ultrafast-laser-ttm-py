@@ -28,8 +28,3 @@ def load_fixture(case_name: str) -> dict:
                     "(generate with validation/generate_fixtures.m)")
     data = scipy.io.loadmat(path, squeeze_me=True, struct_as_record=False)
     return _to_python(data["fx"])
-
-
-@pytest.fixture
-def fixture_loader():
-    return load_fixture
