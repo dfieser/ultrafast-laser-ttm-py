@@ -282,6 +282,23 @@ def diagnostic(code: str, message: str, suggestion: str = "",
     return out
 
 
+def coast_steps_diagnostics(n_from: int, n_to: int,
+                            substeps: str = "substeps") -> list[dict]:
+    """The info notice that coast_substeps raised Ndiff, or nothing.
+
+    A list so callers can pass it straight on as ``extra``; ``substeps``
+    names the steps in the solver's own words.
+    """
+    if n_to <= n_from:
+        return []
+    return [diagnostic(
+        "coast_steps_raised",
+        f"Ndiff was raised from {n_from} to {n_to} {substeps} per period "
+        "to keep the coast Fourier number at 0.5.",
+        "Set Ndiff to this value or more to silence the notice.",
+        key="Ndiff", level="info")]
+
+
 def diagnostic_messages(diags) -> list[str]:
     """The warning-level messages of a diagnostics list, as plain strings."""
     return [d["message"] for d in diags if d.get("level", "warning") == "warning"]

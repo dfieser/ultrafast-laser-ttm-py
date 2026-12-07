@@ -34,6 +34,7 @@ from .materials import k_model_name, k_table, resolve_material
 from .physics import (
     INV_THRESHOLD_K,
     bath_energy_density,
+    coast_steps_diagnostics,
     coast_substeps,
     derive_laser,
     diagnostic,
@@ -753,13 +754,7 @@ def _depth_profile(cfg: dict) -> dict:
             view_diags)
 
     melt_p = melt_pulse(tl_peak_per_pulse, mat.t_melt_c)
-    if n_diff > n_diff_cfg:
-        view_diags.append(diagnostic(
-            "coast_steps_raised",
-            f"Ndiff was raised from {n_diff_cfg} to {n_diff} substeps per "
-            "period to keep the coast Fourier number at 0.5.",
-            "Set Ndiff to this value or more to silence the notice.",
-            key="Ndiff", level="info"))
+    view_diags.extend(coast_steps_diagnostics(n_diff_cfg, n_diff))
     run_diags = validity_diagnostics(
         tl_peak_all - 273.15, mat.t_melt_c, material, melt_pulse=melt_p,
         peak_fluence=f_peak,

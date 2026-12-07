@@ -21,13 +21,13 @@ from .config import get_cfg_field
 from .kernels import cn_coast_const, profile_code, rk4_pulse_phase
 from .materials import k_model_name, resolve_material
 from .physics import (
+    coast_steps_diagnostics,
     coast_substeps,
     deposit_amplitude,
     deposit_pulse,
     deposit_shape_weight,
     depth_deposit_shape,
     derive_laser,
-    diagnostic,
     diagnostic_messages,
     energy_mismatch_pct,
     equilibrate,
@@ -438,14 +438,7 @@ def _surface_point(cfg: dict) -> dict:
         print(f"  Output written to: {out_path}")
 
     melt_p = melt_pulse(tl_peak_per_pulse, mat.t_melt_c)
-    coast_diags = []
-    if n_diff > n_diff_cfg:
-        coast_diags.append(diagnostic(
-            "coast_steps_raised",
-            f"Ndiff was raised from {n_diff_cfg} to {n_diff} substeps per "
-            "period to keep the coast Fourier number at 0.5.",
-            "Set Ndiff to this value or more to silence the notice.",
-            key="Ndiff", level="info"))
+    coast_diags = coast_steps_diagnostics(n_diff_cfg, n_diff)
     run_diags = validity_diagnostics(
         tl_peak - 273.15, mat.t_melt_c, material, melt_pulse=melt_p,
         peak_fluence=f_si,

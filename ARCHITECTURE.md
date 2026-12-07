@@ -75,7 +75,7 @@ Every module keeps its name and import path. What changes:
 | Module | Change |
 | --- | --- |
 | `reporting` | Gains the shared run tail: `results_envelope`, `plot_switches`. |
-| `physics` | Gains `peak_fluence` and `coast_steps_diagnostic`. Its `trapezoid` becomes the only NumPy shim. |
+| `physics` | Gains `peak_fluence` and `coast_steps_diagnostics`. Its `trapezoid` becomes the only NumPy shim. |
 | `config` | Exports `is_empty`, the test `get_cfg_field` applies; `schema._is_empty` goes. |
 | `schema` | `_matlab_round`, `_derived`'s fluence and `_coast_fourier`'s substep count call `physics` lazily instead of re-deriving. |
 | five solvers | Use the shared tail and shim; lose their copies. The pulse loops do not change. |

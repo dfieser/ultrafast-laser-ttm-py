@@ -35,7 +35,7 @@ Nothing is pushed: every push to `main` publishes to PyPI.
 - [x] 8. **schema uses `physics.matlab_round` and `physics.coast_substeps`.** Three `_matlab_round` call sites
       and the substep count in `_coast_fourier`; `_matlab_round` goes. Same arithmetic, so the same
       integers. Transformation: Consolidate Duplicate.
-- [ ] 9. **`physics.coast_steps_diagnostic(n_from, n_to, substeps)`.** The `coast_steps_raised` notice from
+- [x] 9. **`physics.coast_steps_diagnostics(n_from, n_to, substeps)`**, a list (empty when not raised). The `coast_steps_raised` notice from
       `surface_point.py`, `depth_profile.py`, `radial_profile.py` (the radial wording says "depth
       substeps"). Transformation: Extract Function.
 - [ ] 10. **`reporting.plot_switches(cfg, d, store_history=True)`.** The `makePlots`/`saveFigures` resolution

@@ -31,12 +31,12 @@ from .kernels import (
 )
 from .materials import k_model_name, k_table, resolve_material
 from .physics import (
+    coast_steps_diagnostics,
     deposit_amplitude,
     deposit_pulse,
     deposit_shape_weight,
     depth_deposit_shape,
     derive_laser,
-    diagnostic,
     diagnostic_messages,
     equilibrate,
     melt_pulse,
@@ -679,14 +679,7 @@ def _radial_profile(cfg: dict) -> dict:
         print(f"  Output written to: {out_path}\n")
 
     melt_p = melt_pulse(teq_vals, mat.t_melt_c)
-    coast_diags = []
-    if n_diff > n_diff_min:
-        coast_diags.append(diagnostic(
-            "coast_steps_raised",
-            f"Ndiff was raised from {n_diff_min} to {n_diff} depth substeps "
-            "per period to keep the coast Fourier number at 0.5.",
-            "Set Ndiff to this value or more to silence the notice.",
-            key="Ndiff", level="info"))
+    coast_diags = coast_steps_diagnostics(n_diff_min, n_diff, "depth substeps")
     run_diags = validity_diagnostics(
         float(teq_vals.max()) - 273.15, mat.t_melt_c, material,
         melt_pulse=melt_p, peak_fluence=f_peak,
