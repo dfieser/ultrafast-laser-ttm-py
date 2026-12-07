@@ -108,6 +108,33 @@ def test_figures_do_not_accumulate_across_runs(tmp_path):
     assert first == second
 
 
+# --- a saved figure does not need the report file ---------------------------
+
+@pytest.mark.parametrize("write_report", [True, False])
+def test_surface_point_saves_figure_with_or_without_report(tmp_path,
+                                                           write_report):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from laserttm import surface_point_solver
+
+    results = surface_point_solver(
+        {**TINY, "saveFigures": True, "writeReport": write_report,
+         "outputDir": str(tmp_path)})
+    plt.close("all")
+    fig = results["figureFile"]
+    assert os.path.exists(fig)
+    assert os.path.basename(fig).startswith("TTM_5_MHz")
+    assert fig.endswith(".png")
+    if write_report:
+        assert os.path.splitext(fig)[0] == os.path.splitext(
+            results["outputFile"])[0]
+    else:
+        assert results["outputFile"] is None
+        assert not any(p.suffix == ".txt" for p in tmp_path.iterdir())
+
+
 # --- MCP runs survive a server restart -------------------------------------
 
 def test_mcp_run_is_reachable_after_restart(tmp_path, monkeypatch):

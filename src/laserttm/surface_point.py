@@ -481,7 +481,7 @@ def _surface_point(cfg: dict) -> dict:
             peak_pulse=peak_pulse, absorbed_areal=absorbed_areal,
             du_depth=du_depth, nt=nt,
             save_path=(os.path.join(
-                output_dir, os.path.splitext(os.path.basename(out_path))[0] + ".png")
+                output_dir, os.path.splitext(out_filename)[0] + ".png")
                 if save_figures else None),
         )
         if fig_path is not None:
